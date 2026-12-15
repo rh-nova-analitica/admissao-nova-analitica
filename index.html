@@ -2460,165 +2460,221 @@
             updateWizardUI();
         });
 // =========================================================================
-// SALVAMENTO AUTOMÁTICO DEFINITIVO (POR POSIÇÃO FIXA + CARDS VISÍVEIS)
+// SALVAMENTO E RESTAURAÇÃO NATIVA INTEGRADA (ETAPAS 1, 2, 3 E 4)
 // =========================================================================
-const STORAGE_KEY_ETAPAS = "nova_analitica_admissao_v4";
+const STORAGE_KEY_NA = "nova_analitica_admissao_oficial_v5";
+let isRestoringDraft = false;
 
-function descobrirEtapaAtual() {
-  // Procura qual bloco de etapa está visível na tela agora
-  const possiveis = document.querySelectorAll('[id*="step"], [id*="etapa"], section, .step-content');
-  for (let i = 1; i <= 4; i++) {
-    const porId = document.getElementById(`step-${i}`) || document.getElementById(`etapa-${i}`) || document.getElementById(`step${i}`);
-    if (porId && getComputedStyle(porId).display !== "none" && !porId.classList.contains("hidden")) {
-      return i;
-    }
-  }
-  return 1;
-}
-
-function navegarParaEtapa(num) {
-  if (!num || num <= 1) return;
-  if (typeof goToStep === "function") { goToStep(num); return; }
-  if (typeof showStep === "function") { showStep(num); return; }
-  if (typeof nextStep === "function") {
-    for (let i = 1; i < num; i++) nextStep(i);
-    return;
-  }
-  // Clica sequencialmente nos botões "Salvar e Continuar" / "Próximo" se existirem
-  let passo = 1;
-  const intervalo = setInterval(() => {
-    if (passo >= num) { clearInterval(intervalo); return; }
-    const etapaEl = document.getElementById(`step-${passo}`) || document.getElementById(`etapa-${passo}`);
-    const btn = etapaEl ? etapaEl.querySelector("button:not([type='reset'])") : null;
-    if (btn) btn.click();
-    passo++;
-  }, 150);
-}
-
-function salvarTudoAgora() {
+function salvarEstadoNativo() {
+  if (isRestoringDraft) return;
   if (document.body.innerText.includes("Admissão Enviada com Sucesso")) return;
 
-  const anterior = JSON.parse(localStorage.getItem(STORAGE_KEY_ETAPAS) || "{}");
-  const pacote = {
-    etapa: descobrirEtapaAtual(),
-    inputs: {},
-    arquivos: anterior.arquivos || {}
-  };
-
-  // Salva pela posição fixa (índice) no HTML — nunca muda, mesmo sem ID
-  const todosCampos = document.querySelectorAll("input, select, textarea");
-  todosCampos.forEach((el, index) => {
-    if (el.type === "submit" || el.type === "button") return;
-
-    if (el.type === "file") {
-      if (el.files && el.files.length > 0) {
-        pacote.arquivos[index] = Array.from(el.files).map(f => f.name).join(", ");
-      }
-    } else if (el.type === "checkbox" || el.type === "radio") {
-      pacote.inputs[index] = el.checked;
-    } else {
-      pacote.inputs[index] = el.value;
+  const camposPorId = {};
+  document.querySelectorAll("input[id], select[id], textarea[id]").forEach(el => {
+    if (el.type === "checkbox") {
+      camposPorId[el.id] = el.checked;
+    } else if (el.type !== "file") {
+      camposPorId[el.id] = el.value;
     }
   });
 
-  localStorage.setItem(STORAGE_KEY_ETAPAS, JSON.stringify(pacote));
+  const radiosMarcados = {};
+  document.querySelectorAll("input[type='radio']:checked").forEach(r => {
+    if (r.name) radiosMarcados[r.name] = r.value;
+  });
+
+  const cand = candidatesDB.find(c => c.id === 1);
+  const docsResumo = cand ? cand.docs.map(d => ({
+    id: d.id,
+    status: d.status,
+    fileName: d.fileName,
+    hrStatus: d.hrStatus
+  })) : [];
+
+  const anexosInline = {
+    laudoPcD: cand ? cand.ficha.laudoPcD : "",
+    oficioPensao: cand ? cand.ficha.oficioPensao : "",
+    comprovanteItau: cand ? cand.banco.comprovante : ""
+  };
+
+  const pacote = {
+    etapaAtual: currentStep,
+    camposPorId,
+    radiosMarcados,
+    docsResumo,
+    anexosInline
+  };
+
+  localStorage.setItem(STORAGE_KEY_NA, JSON.stringify(pacote));
 }
 
-function restaurarTudoAgora() {
-  const bruto = localStorage.getItem(STORAGE_KEY_ETAPAS);
-  if (!bruto) return;
+function restaurarEstadoNativo() {
+  const salvo = localStorage.getItem(STORAGE_KEY_NA);
+  if (!salvo) return;
 
   try {
-    const pacote = JSON.parse(bruto);
-    if (!pacote || !pacote.inputs) return;
+    const pacote = JSON.parse(salvo);
+    if (!pacote) return;
 
-    const executarPreenchimento = () => {
-      const todosCampos = document.querySelectorAll("input, select, textarea");
-      todosCampos.forEach((el, index) => {
-        if (el.type === "submit" || el.type === "button") return;
+    isRestoringDraft = true;
 
-        // 1. Etiqueta visual no CARD VISÍVEL do documento (mesmo se o <input type="file"> for hidden)
-        if (el.type === "file" && pacote.arquivos && pacote.arquivos[index]) {
-          const caixaVisivel = el.closest("label") || el.closest("div[class*='border']") || el.parentElement;
-          if (caixaVisivel && !caixaVisivel.querySelector(".tag-doc-salvo")) {
-            const tag = document.createElement("div");
-            tag.className = "tag-doc-salvo";
-            tag.style.cssText = "margin-top:8px;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;padding:6px 10px;border-radius:6px;font-size:12px;line-height:1.4;";
-            tag.innerHTML = `📎 <strong>Enviado anteriormente:</strong> ${pacote.arquivos[index]}<br><span style="font-size:11px;">(Clique para anexar o arquivo novamente antes do envio final)</span>`;
-            caixaVisivel.appendChild(tag);
-          }
-        }
-
-        // 2. Restaura Checkboxes e Radios (ex: Banco Itaú, Benefícios, Declaração)
-        if ((el.type === "checkbox" || el.type === "radio") && typeof pacote.inputs[index] === "boolean") {
-          if (el.checked !== pacote.inputs[index]) {
-            el.checked = pacote.inputs[index];
-            el.dispatchEvent(new Event("change", { bubbles: true }));
-            el.dispatchEvent(new Event("click", { bubbles: true }));
-          }
-        }
-
-        // 3. Restaura Textos, Datas e Selects
-        if (el.type !== "file" && el.type !== "checkbox" && el.type !== "radio") {
-          const valorSalvo = pacote.inputs[index];
-          if (valorSalvo !== undefined && valorSalvo !== "" && el.value !== valorSalvo) {
-            el.value = valorSalvo;
-            el.dispatchEvent(new Event("input", { bubbles: true }));
-            el.dispatchEvent(new Event("change", { bubbles: true }));
-          }
+    // 1. Restaura todos os inputs, selects e textareas pelos IDs oficiais
+    if (pacote.camposPorId) {
+      Object.entries(pacote.camposPorId).forEach(([id, valor]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === "checkbox") {
+          el.checked = Boolean(valor);
+        } else if (valor !== undefined && valor !== null) {
+          el.value = valor;
         }
       });
-    };
-
-    // Roda 3 vezes escalonadas para garantir que campos condicionais (Itaú, Veículo, etc.) abram e sejam preenchidos
-    executarPreenchimento();
-    setTimeout(executarPreenchimento, 300);
-    setTimeout(() => {
-      executarPreenchimento();
-      if (pacote.etapa && pacote.etapa > 1) {
-        navegarParaEtapa(pacote.etapa);
-      }
-    }, 700);
-
-    // Aviso verde no topo da página
-    if (!document.getElementById("banner-rascunho-ok")) {
-      const aviso = document.createElement("div");
-      aviso.id = "banner-rascunho-ok";
-      aviso.style.cssText = "background:#ECFDF5;border:1px solid #10B981;color:#065F46;padding:10px 14px;border-radius:8px;margin:12px auto;max-width:896px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:50;";
-      aviso.innerHTML = `
-        <span><strong>Progresso recuperado:</strong> Seus dados das etapas anteriores foram restaurados.</span>
-        <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY_ETAPAS}');location.reload();" style="background:#FFFFFF;border:1px solid #059669;color:#065F46;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;">Limpar e recomeçar</button>
-      `;
-      const mainEl = document.querySelector("main") || document.body;
-      mainEl.insertBefore(aviso, mainEl.firstChild);
     }
-  } catch (erro) {
-    console.warn("Erro ao restaurar:", erro);
+
+    // 2. Restaura todos os botões de opção (Radios) e abre os painéis condicionais
+    if (pacote.radiosMarcados) {
+      Object.entries(pacote.radiosMarcados).forEach(([name, valor]) => {
+        const radio = document.querySelector(`input[type="radio"][name="${name}"][value="${CSS.escape(valor)}"]`);
+        if (radio) radio.checked = true;
+      });
+
+      // Atualiza painéis condicionais da Etapa 1
+      if (pacote.radiosMarcados.acess_status) toggleAcessField(pacote.radiosMarcados.acess_status === "Sim");
+      if (pacote.radiosMarcados.veiculo_status) toggleVeiculoField(pacote.radiosMarcados.veiculo_status === "Sim");
+      if (pacote.radiosMarcados.dep_ir_status) toggleDepIRField(pacote.radiosMarcados.dep_ir_status === "Sim");
+      if (pacote.radiosMarcados.pensao_status) togglePensaoField(pacote.radiosMarcados.pensao_status === "Sim");
+
+      // Atualiza regras da Etapa 2 (Benefícios) e Etapa 4 (Itaú)
+      if (typeof onProfileChange === "function") onProfileChange();
+      if (pacote.radiosMarcados.itau_status) toggleItauOption(pacote.radiosMarcados.itau_status);
+    }
+
+    // 3. Restaura os documentos da Etapa 3 com status 'uploaded' e marcação visual
+    const cand = candidatesDB.find(c => c.id === 1);
+    let temArquivosAnteriores = false;
+
+    if (cand && Array.isArray(pacote.docsResumo)) {
+      pacote.docsResumo.forEach(savedDoc => {
+        const target = cand.docs.find(d => d.id === savedDoc.id);
+        if (target && savedDoc.status === "uploaded" && savedDoc.fileName) {
+          target.status = "uploaded";
+          target.fileName = savedDoc.fileName + " (salvo no rascunho — reanexe antes de enviar)";
+          target.hrStatus = "Aguardando Validação";
+          temArquivosAnteriores = true;
+        }
+      });
+    }
+
+    // Restaura rótulos dos anexos inline (Laudo PcD, Ofício Pensão, Comprovante Itaú)
+    if (cand && pacote.anexosInline) {
+      if (pacote.anexosInline.laudoPcD) {
+        cand.ficha.laudoPcD = pacote.anexosInline.laudoPcD;
+        const lbl = document.getElementById("pcd-laudo-label");
+        if (lbl) lbl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>${pacote.anexosInline.laudoPcD}</strong>`;
+        temArquivosAnteriores = true;
+      }
+      if (pacote.anexosInline.oficioPensao) {
+        cand.ficha.oficioPensao = pacote.anexosInline.oficioPensao;
+        const lbl = document.getElementById("pensao-oficio-label");
+        if (lbl) lbl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>${pacote.anexosInline.oficioPensao}</strong>`;
+        temArquivosAnteriores = true;
+      }
+      if (pacote.anexosInline.comprovanteItau && pacote.anexosInline.comprovanteItau !== "Pendente") {
+        cand.banco.comprovante = pacote.anexosInline.comprovanteItau;
+        const lbl1 = document.getElementById("itau-proof-label");
+        const lbl2 = document.getElementById("itau-carta-upload-label");
+        if (lbl1) lbl1.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${pacote.anexosInline.comprovanteItau}`;
+        if (lbl2) lbl2.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${pacote.anexosInline.comprovanteItau}`;
+        temArquivosAnteriores = true;
+      }
+    }
+
+    // Re-renderiza o checklist de documentos e o badge de estado civil
+    if (document.getElementById("f-estadocivil")) {
+      document.getElementById("civil-hint-badge").textContent = `Perfil atual: ${document.getElementById("f-estadocivil").value}`;
+    }
+    renderCandidateDocuments();
+
+    isRestoringDraft = false;
+    syncCandidateToDB();
+
+    // 4. Volta diretamente para a etapa onde o candidato havia parado
+    if (pacote.etapaAtual && pacote.etapaAtual >= 1 && pacote.etapaAtual <= totalSteps) {
+      goToStep(pacote.etapaAtual);
+    }
+
+    // 5. Exibe banner de confirmação no topo
+    if (!document.getElementById("banner-rascunho-na")) {
+      const aviso = document.createElement("div");
+      aviso.id = "banner-rascunho-na";
+      aviso.className = "bg-emerald-50 border border-emerald-400 text-emerald-900 px-4 py-3 rounded-xl mb-5 text-xs sm:text-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 shadow-sm";
+      aviso.innerHTML = `
+        <div>
+          <p class="font-bold"><i class="fa-solid fa-clock-rotate-left text-emerald-600 mr-1.5"></i> Progresso recuperado automaticamente (Etapa ${pacote.etapaAtual || 1} de 4)</p>
+          ${temArquivosAnteriores ? '<p class="text-[11px] text-amber-800 mt-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Por segurança do navegador, clique em <strong>Substituir</strong> nos documentos marcados na Etapa 3 para reanexar os arquivos antes do envio final.</p>' : ''}
+        </div>
+        <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY_NA}');location.reload();" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-600 text-emerald-800 font-bold text-xs hover:bg-emerald-100 shrink-0">Limpar e recomeçar</button>
+      `;
+      const candView = document.getElementById("view-candidate");
+      if (candView) candView.insertBefore(aviso, candView.firstChild);
+    }
+  } catch (e) {
+    isRestoringDraft = false;
+    console.warn("Erro ao restaurar rascunho:", e);
   }
 }
 
-// Dispara salvamento em qualquer digitação, seleção ou clique
-document.addEventListener("input", salvarTudoAgora, true);
-document.addEventListener("change", salvarTudoAgora, true);
-document.addEventListener("click", (e) => {
-  if (e.target.closest("button") || e.target.closest("label")) {
-    setTimeout(salvarTudoAgora, 150);
-  }
-}, true);
+// Gancho nas funções originais de navegação e manipulação de documentos
+const _origSyncCandidateToDB = syncCandidateToDB;
+syncCandidateToDB = function() {
+  _origSyncCandidateToDB();
+  salvarEstadoNativo();
+};
 
-// Limpa automaticamente quando a conclusão final aparecer
-const vigiaConclusao = new MutationObserver(() => {
-  if (document.body.innerText.includes("Admissão Enviada com Sucesso")) {
-    localStorage.removeItem(STORAGE_KEY_ETAPAS);
+const _origGoToStep = goToStep;
+goToStep = function(step) {
+  _origGoToStep(step);
+  salvarEstadoNativo();
+};
+
+const _origNextStep = nextStep;
+nextStep = function() {
+  _origNextStep();
+  salvarEstadoNativo();
+};
+
+const _origPrevStep = prevStep;
+prevStep = function() {
+  _origPrevStep();
+  salvarEstadoNativo();
+};
+
+const _origUploadDocItem = uploadDocItem;
+uploadDocItem = function(event, index) {
+  _origUploadDocItem(event, index);
+  salvarEstadoNativo();
+};
+
+const _origRemoveDocItem = removeDocItem;
+removeDocItem = function(index) {
+  _origRemoveDocItem(index);
+  salvarEstadoNativo();
+};
+
+// Limpa o armazenamento local quando o banner de sucesso aparecer
+const vigiaSucessoNA = new MutationObserver(() => {
+  const banner = document.getElementById("submission-success-banner");
+  if (banner && !banner.classList.contains("hidden")) {
+    localStorage.removeItem(STORAGE_KEY_NA);
   }
 });
 
-window.addEventListener("load", () => {
+window.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
-    restaurarTudoAgora();
-    vigiaConclusao.observe(document.body, { childList: true, subtree: true, attributes: true });
-  }, 400);
+    restaurarEstadoNativo();
+    vigiaSucessoNA.observe(document.body, { childList: true, subtree: true, attributes: true });
+  }, 100);
 });
-    </script>
+</script>
 </body>
 </html>
