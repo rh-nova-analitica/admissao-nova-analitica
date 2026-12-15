@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Analítica | Portal de Admissão Digital & Onboarding RH</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        na: {
+                            navy: '#0B1F3A',
+                            navyLight: '#102A4C',
+                            navyHover: '#173863',
+                            red: '#FF0000',
+                            redDark: '#CC0000',
+                            redLight: '#FEF2F2',
+                            surface: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-na-surface text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== CABEÇALHO / NAVBAR NOVA ANALÍTICA ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-3 sm:h-20 gap-3">
+                <!-- Logotipo Oficial "analítica" em vermelho vivo com acento triangular e sublinhado -->
+                <div class="flex items-center gap-4">
+                    <svg class="h-10 sm:h-11 w-auto select-none" viewBox="0 0 385 82" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nova Analítica">
+                        <path d="M4 21H34C44.5 21 51 26.5 51 36V66H17C7.5 66 2 60.5 2 52C2 43.5 7.5 38 17 38H37V36C37 33.5 35.2 32 32 32H4V21ZM37 47H19C15.8 47 14 48.5 14 51.5C14 54.5 15.8 56 19 56H37V47Z" fill="#FF0000"/>
+                        <path d="M60 21H93C104 21 110 27 110 38V66H96V39C96 34.5 93.5 32 89 32H74V66H60V21Z" fill="#FF0000"/>
+                        <path d="M121 21H151C161.5 21 168 26.5 168 36V66H134C124.5 66 119 60.5 119 52C119 43.5 124.5 38 134 38H154V36C154 33.5 152.2 32 149 32H121V21ZM154 47H136C132.8 47 131 48.5 131 51.5C131 54.5 132.8 56 136 56H154V47Z" fill="#FF0000"/>
+                        <rect x="177" y="4" width="14" height="62" fill="#FF0000"/>
+                        <polygon points="200,16 214,4 214,16" fill="#FF0000"/>
+                        <rect x="200" y="21" width="14" height="45" fill="#FF0000"/>
+                        <path d="M227 8H241V21H253V32H241V51C241 54 242.5 55.5 245.5 55.5H253V66H242C232 66 227 61 227 51V32H220V21H227V8Z" fill="#FF0000"/>
+                        <rect x="260" y="6" width="14" height="11" fill="#FF0000"/>
+                        <rect x="260" y="21" width="14" height="45" fill="#FF0000"/>
+                        <path d="M283 37C283 26.5 289.5 21 300.5 21H324V32H303C299 32 297 34 297 38V49C297 53 299 55 303 55H324V66H300.5C289.5 66 283 60.5 283 50V37Z" fill="#FF0000"/>
+                        <path d="M333 21H363C373.5 21 380 26.5 380 36V66H346C336.5 66 331 60.5 331 52C331 43.5 336.5 38 346 38H366V36C366 33.5 364.2 32 361 32H333V21ZM366 47H348C344.8 47 343 48.5 343 51.5C343 54.5 344.8 56 348 56H366V47Z" fill="#FF0000"/>
+                        <rect x="2" y="74" width="378" height="4.5" fill="#FF0000"/>
+                    </svg>
+                    <div class="hidden lg:block border-l border-slate-200 pl-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-na-navy">Portal de Admissão Digital</p>
+                        <p class="text-[11px] text-slate-500">Departamento Pessoal & Recursos Humanos</p>
+                    </div>
+                </div>
+
+                <!-- Seletor de Visão (Candidato vs RH) -->
+                <div class="hidden flex-col items-end gap-1.5 w-full sm:w-auto">
+                    <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200 w-full sm:w-auto">
+                        <button id="btn-view-candidate" onclick="switchView('candidate')" 
+                            class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-na-navy text-white shadow-sm">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>Visão Candidato</span>
+                        </button>
+                        <button id="btn-view-hr" onclick="switchView('hr')" 
+                            class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-slate-600 hover:text-na-navy">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Visão RH / DP</span>
+                            <span id="hr-badge-count" class="ml-1 bg-na-red text-white text-[11px] px-2 py-0.5 rounded-full font-bold">4</span>
+                        </button>
+                    </div>
+                    <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-na-navy"></i>
+                        <span><strong>Modo Demonstração:</strong> Em produção, o candidato acessa apenas seu link individual (sem painel RH).</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTAINER DE NOTIFICAÇÕES TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- 1. VISÃO DO CANDIDATO (FLUXO GUIADO EM 4 ETAPAS)                      -->
+        <!-- ===================================================================== -->
+        <section id="view-candidate" class="transition-opacity duration-300">
+            
+            <!-- Banner de Boas-Vindas Oficial Nova Analítica -->
+            <div class="bg-gradient-to-r from-na-navy via-na-navyLight to-[#143763] rounded-2xl p-6 sm:p-8 text-white shadow-lg mb-8 relative overflow-hidden border-b-4 border-na-red">
+                <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-na-red animate-pulse"></span>
+                            <span>Admissão 100% Digital • Nova Analítica</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight">
+                            Bem-vindo(a) à <span class="text-white">Nova Analítica</span>
+                        </h1>
+                        <p class="text-slate-200 mt-2 text-sm sm:text-base leading-relaxed">
+                            Reunimos aqui as etapas e orientações para você concluir o seu processo de admissão com clareza e praticidade.
+                        </p>
+                        <!-- Atalhos rápidos -->
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button type="button" onclick="startAdmissionFlow()" class="px-4 py-2.5 rounded-xl bg-na-red hover:bg-na-redDark text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-play"></i> Começar a admissão
+                            </button>
+                            <button type="button" onclick="consultDocumentsFlow()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-list-check"></i> Consultar documentos
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card de Orientação Rápida -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-full lg:w-72 shrink-0">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2.5 mb-2.5">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Orientação</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-na-red text-white font-bold">Prazo: 24h</span>
+                        </div>
+                        <p class="font-bold text-sm">Preenchimento Individual</p>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">Informe seus dados na Etapa 1 e anexe os documentos solicitados para emissão do exame admissional.</p>
+                        <p class="text-xs text-emerald-300 font-semibold mt-2.5 flex items-center gap-1.5" id="candidate-status-pill">
+                            <i class="fa-solid fa-clock"></i> Status: Em preenchimento
+                        </p>
+                    </div>
+                </div>
+                <div class="absolute -right-12 -top-12 w-64 h-64 bg-na-red/15 rounded-full blur-3xl pointer-events-none"></div>
+            </div>
+
+            <!-- Barra de Progresso Interativa (4 Etapas) -->
+            <div id="wizard-anchor" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 mb-6 scroll-mt-24">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-na-navy" id="step-indicator-text">Etapa 1 de 4 — Termo LGPD e Ficha de Registro</span>
+                    <span class="text-xs font-extrabold text-na-red" id="step-percentage-text">25% concluído</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 mb-6 overflow-hidden">
+                    <div id="wizard-progress-bar" class="bg-gradient-to-r from-na-navy to-na-red h-2.5 rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+
+                <!-- Navegação das 4 Etapas -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                    <button type="button" onclick="goToStep(1)" class="step-nav-btn group flex flex-col items-center focus:outline-none" data-step="1">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-na-navy text-white shadow-md transition-all">1</div>
+                        <span class="text-[10px] sm:text-xs font-bold mt-2 text-na-navy leading-tight">Ficha & LGPD</span>
+                    </button>
+                    <button type="button" onclick="goToStep(2)" class="step-nav-btn group flex flex-col items-center focus:outline-none" data-step="2">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 border border-slate-300 transition-all">2</div>
+                        <span class="text-[10px] sm:text-xs font-medium mt-2 text-slate-500 leading-tight">Benefícios</span>
+                    </button>
+                    <button type="button" onclick="goToStep(3)" class="step-nav-btn group flex flex-col items-center focus:outline-none" data-step="3">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 border border-slate-300 transition-all">3</div>
+                        <span class="text-[10px] sm:text-xs font-medium mt-2 text-slate-500 leading-tight">Documentos</span>
+                    </button>
+                    <button type="button" onclick="goToStep(4)" class="step-nav-btn group flex flex-col items-center focus:outline-none" data-step="4">
+                        <div class="step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 border border-slate-300 transition-all">4</div>
+                        <span class="text-[10px] sm:text-xs font-medium mt-2 text-slate-500 leading-tight">Itaú & Envio</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Principal do Formulário -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+
+                <!-- =============================================================== -->
+                <!-- ETAPA 1: TERMO LGPD E FICHA DE REGISTRO OFICIAL                 -->
+                <!-- =============================================================== -->
+                <div id="step-1" class="wizard-step space-y-8">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-na-red">Passo 1 • Formulário Oficial de Admissão</span>
+                        <h2 class="text-xl sm:text-2xl font-display font-bold text-na-navy mt-1">Ficha de Registro & Termo de Consentimento LGPD</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            Para darmos andamento à emissão da guia do exame médico admissional e às demais providências do processo, preencha os dados abaixo no prazo de até 24 horas.
+                        </p>
+                    </div>
+
+                    <!-- BLOCO A: TERMO DE CONSENTIMENTO LGPD -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-na-navy text-white flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-na-navy text-base sm:text-lg">TERMO DE CONSENTIMENTO – LGPD</h3>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-3 max-h-60 overflow-y-auto leading-relaxed">
+                            <p>
+                                A <strong>NOVA ANALÍTICA</strong> inscrita no CNPJ sob nº <strong>67.774.679/0002-28</strong>, com sede em <strong>DIADEMA</strong>, em atendimento à Lei nº 13.709/2018 – Lei Geral de Proteção de Dados Pessoais (LGPD), solicita ao colaborador o consentimento para o tratamento de seus dados pessoais e documentos necessários à execução da relação de trabalho.
+                            </p>
+                            <div>
+                                <p class="font-bold text-na-navy">1. Finalidade da Coleta</p>
+                                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                                    <li>Cumprimento de obrigações legais e regulatórias;</li>
+                                    <li>Execução de atividades relacionadas ao contrato de trabalho;</li>
+                                    <li>Processos de admissão, manutenção e encerramento do vínculo empregatício;</li>
+                                    <li>Gestão administrativa e operacional da empresa.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold text-na-navy">2. Armazenamento e Segurança</p>
+                                <p>A empresa compromete-se a armazenar os dados em ambiente seguro, com acesso restrito a profissionais autorizados, adotando medidas técnicas e administrativas para proteger as informações contra acessos não autorizados, perda, alteração ou divulgação indevida.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-na-navy">3. Compartilhamento</p>
+                                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                                    <li>Órgãos públicos e autoridades competentes, quando exigido por lei;</li>
+                                    <li>Instituições financeiras para processamento de folha de pagamento;</li>
+                                    <li>Prestadores de serviços relacionados à gestão de benefícios, planos de saúde e atividades trabalhistas.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold text-na-navy">4. Direitos do Titular</p>
+                                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                                    <li>A confirmação da existência de tratamento de seus dados;</li>
+                                    <li>O acesso, correção ou atualização das informações;</li>
+                                    <li>A eliminação de dados desnecessários ou tratados em desconformidade com a lei, exceto nos casos em que o armazenamento for obrigatório por lei.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold text-na-navy">5. Consentimento</p>
+                                <p>Declaro, para os devidos fins, que fui informado(a) sobre a finalidade do tratamento dos meus dados pessoais e documentos, e consinto de forma livre, informada e inequívoca que a empresa realize o tratamento conforme descrito neste termo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Opções Obrigatórias LGPD -->
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                            <label class="flex-1 cursor-pointer">
+                                <input type="radio" name="lgpd_consent" value="agree" class="peer sr-only" checked onchange="syncCandidateToDB()">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy/5 flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-circle-check text-na-navy text-lg"></i>
+                                    <span class="text-sm font-bold text-na-navy">Estou de acordo *</span>
+                                </div>
+                            </label>
+                            <label class="flex-1 cursor-pointer">
+                                <input type="radio" name="lgpd_consent" value="disagree" class="peer sr-only" onchange="syncCandidateToDB()">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-red peer-checked:bg-na-redLight flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-circle-xmark text-na-red text-lg"></i>
+                                    <span class="text-sm font-bold text-slate-700">Não estou de acordo</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO B: DADOS PESSOAIS OBRIGATÓRIOS -->
+                    <div>
+                        <h3 class="text-base font-display font-bold text-na-navy border-l-4 border-na-red pl-3 mb-4">
+                            Dados Pessoais Obrigatórios
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nome completo <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-nome" placeholder="Digite seu nome completo" oninput="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Data de nascimento <span class="text-na-red">*</span></label>
+                                <input type="date" id="f-nascimento" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Telefone Celular <span class="text-na-red">*</span></label>
+                                <input type="tel" id="f-celular" placeholder="(11) 99999-9999" maxlength="15" oninput="maskPhone(this)"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">E-mail para contato <span class="text-na-red">*</span></label>
+                                <input type="email" id="f-email" placeholder="seuemail@exemplo.com" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">E-mail do responsável legal <span class="text-slate-400 font-normal">(se aplicável)</span></label>
+                                <input type="email" id="f-email-resp" placeholder="Opcional / Menor de 18 anos" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <!-- CEP e Endereço Completo -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">CEP <span class="text-na-red">*</span></label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="f-cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                                    <button type="button" onclick="searchCEP()" class="px-3 py-2 bg-na-navy hover:bg-na-navyHover text-white rounded-xl text-xs font-bold shrink-0 transition">
+                                        <i class="fa-solid fa-magnifying-glass"></i> CEP
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Endereço residencial completo (Rua, Nº, Complemento, Bairro, Cidade/UF) <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-endereco" placeholder="Rua, número, complemento, bairro, cidade/UF" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <!-- Documentos Numéricos -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nº do RG <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-rg" placeholder="00.000.000-0" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nº do CPF <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nº PIS / Pasep <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-pis" placeholder="000.00000.00-0" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nº e série da CTPS <span class="text-na-red">*</span></label>
+                                <input type="text" id="f-ctps" placeholder="Número / Série ou Digital" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Estado civil <span class="text-na-red">*</span></label>
+                                <select id="f-estadocivil" onchange="onCivilStatusChange()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                                    <option value="Solteiro (a)" selected>Solteiro (a)</option>
+                                    <option value="Casado (a)">Casado (a)</option>
+                                    <option value="União estável">União estável</option>
+                                    <option value="Divorciado (a)">Divorciado (a)</option>
+                                    <option value="Desquitado (a)">Desquitado (a)</option>
+                                    <option value="Viúvo (a)">Viúvo (a)</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Raça / Cor <span class="text-na-red">*</span></label>
+                                <select id="f-raca" onchange="syncCandidateToDB()"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-na-navy focus:ring-2 focus:ring-na-navy/15 outline-none">
+                                    <option value="Branco (a)">Branco (a)</option>
+                                    <option value="Pardo (a)" selected>Pardo (a)</option>
+                                    <option value="Negro (a)">Negro (a)</option>
+                                    <option value="Amarelo (a)">Amarelo (a)</option>
+                                    <option value="Indígena">Indígena</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO C: INCLUSÃO E ACESSIBILIDADE -->
+                    <div class="border-t border-slate-100 pt-6">
+                        <h3 class="text-base font-display font-bold text-na-navy border-l-4 border-na-red pl-3 mb-4">
+                            Inclusão e Acessibilidade
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- PcD -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-800 mb-2">
+                                        Você se identifica como Pessoa com Deficiência (PcD), conforme a legislação vigente? <span class="text-na-red">*</span>
+                                    </label>
+                                    <div class="flex gap-5">
+                                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                            <input type="radio" name="pcd_status" value="Sim" onchange="onPcDStatusChange()" class="text-na-navy focus:ring-na-navy"> Sim
+                                        </label>
+                                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                            <input type="radio" name="pcd_status" value="Não" checked onchange="onPcDStatusChange()" class="text-na-navy focus:ring-na-navy"> Não
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200 space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-800 mb-1">Se sim, qual o tipo? <span class="text-na-red">*</span></label>
+                                        <select id="f-pcd-tipo" onchange="syncCandidateToDB()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-na-navy outline-none">
+                                            <option value="Auditiva">Auditiva</option>
+                                            <option value="Física">Física</option>
+                                            <option value="Múltipla">Múltipla</option>
+                                            <option value="Visual">Visual</option>
+                                            <option value="Intelectual">Intelectual</option>
+                                            <option value="Psicossocial">Psicossocial</option>
+                                            <option value="Não possuo" selected>Não possuo</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-800 mb-1">Caso possua, anexe o laudo com descrição e CID</label>
+                                        <label class="flex items-center justify-between px-3.5 py-2.5 bg-white border border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-na-navy text-xs transition">
+                                            <span id="pcd-laudo-label" class="text-slate-600 truncate"><i class="fa-solid fa-paperclip mr-1.5 text-na-navy"></i> Selecionar arquivo (PDF, JPG ou PNG)</span>
+                                            <span class="font-bold text-na-navy ml-2 shrink-0">Anexar</span>
+                                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleInlineFile(this, 'pcd-laudo-label', 'laudoPcD', 'Laudo PcD CID')">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Acessibilidade -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-800 mb-2">
+                                    Você possui alguma necessidade específica de acessibilidade ou adaptação no ambiente de trabalho?
+                                </label>
+                                <div class="flex flex-wrap gap-4">
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="acess_status" value="Sim" onchange="toggleAcessField(true)" class="text-na-navy"> Sim
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="acess_status" value="Não" checked onchange="toggleAcessField(false)" class="text-na-navy"> Não
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="acess_status" value="Prefiro não declarar" onchange="toggleAcessField(false)" class="text-na-navy"> Prefiro não declarar
+                                    </label>
+                                </div>
+
+                                <div id="acess-extra-field" class="hidden mt-4 pt-3 border-t border-slate-200">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Se sim, deseja detalhar?</label>
+                                    <input type="text" id="f-acess-detalhe" placeholder="Descreva a adaptação necessária..." onchange="syncCandidateToDB()"
+                                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-na-navy outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO D: INFORMAÇÕES OPERACIONAIS, PORTARIA E DEPENDENTES -->
+                    <div class="border-t border-slate-100 pt-6">
+                        <h3 class="text-base font-display font-bold text-na-navy border-l-4 border-na-red pl-3 mb-4">
+                            Informações Operacionais, Portaria e Dependentes
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Calçado -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-800 mb-1">
+                                    Por gentileza, informe o número do seu calçado <span class="text-na-red">*</span>
+                                </label>
+                                <p class="text-[11px] text-slate-500 mb-2.5">
+                                    Observação: o item será entregue exclusivamente aos colaboradores que realizam visitas técnicas.
+                                </p>
+                                <select id="f-calcado" onchange="syncCandidateToDB()" class="w-full sm:w-44 rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+                                    <option value="35">35</option>
+                                    <option value="36">36</option>
+                                    <option value="37" selected>37</option>
+                                    <option value="38">38</option>
+                                    <option value="39">39</option>
+                                    <option value="40">40</option>
+                                    <option value="41">41</option>
+                                    <option value="42">42</option>
+                                    <option value="43">43</option>
+                                    <option value="44">44</option>
+                                </select>
+                            </div>
+
+                            <!-- Veículo Próprio / Aviso à Portaria -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-800 mb-2">
+                                    Você utilizará veículo próprio para comparecer ao local?
+                                </label>
+                                <div class="flex gap-5">
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="veiculo_status" value="Sim" onchange="toggleVeiculoField(true)"> Sim
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="veiculo_status" value="Não" checked onchange="toggleVeiculoField(false)"> Não
+                                    </label>
+                                </div>
+                                <div id="veiculo-extra-field" class="hidden mt-3.5 pt-3.5 border-t border-slate-200 bg-na-navy/5 p-3.5 rounded-xl space-y-2.5">
+                                    <div class="flex items-center gap-2 text-na-navy font-bold text-xs">
+                                        <i class="fa-solid fa-car-side text-na-red"></i>
+                                        <span>Dados do Veículo (Aviso e Liberação na Portaria)</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Placa *</label>
+                                            <input type="text" id="f-veiculo-placa" placeholder="ABC-1D23" onchange="syncCandidateToDB()"
+                                                class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white uppercase">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Modelo *</label>
+                                            <input type="text" id="f-veiculo-modelo" placeholder="Ex: Onix / Civic" onchange="syncCandidateToDB()"
+                                                class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cor *</label>
+                                            <input type="text" id="f-veiculo-cor" placeholder="Ex: Prata" onchange="syncCandidateToDB()"
+                                                class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dependentes IR -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-800 mb-2">
+                                    Possui dependentes legais para fins de Imposto de Renda? <span class="text-na-red">*</span>
+                                </label>
+                                <div class="flex gap-5">
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="dep_ir_status" value="Sim" onchange="toggleDepIRField(true)"> Sim
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="dep_ir_status" value="Não" checked onchange="toggleDepIRField(false)"> Não
+                                    </label>
+                                </div>
+                                <div id="dep-ir-extra-field" class="hidden mt-3 pt-3 border-t border-slate-100">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Se respondeu SIM, informar nome e parentesco do(s) dependente(s):</label>
+                                    <textarea id="f-dep-ir-nomes" rows="2" placeholder="Ex: Lucas Costa Silva (Filho - 4 anos)" onchange="syncCandidateToDB()"
+                                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-na-navy outline-none"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Pensão Alimentícia -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-800 mb-2">
+                                    Possui dependentes com direito a Pensão Alimentícia com desconto direto em folha de pagamento?
+                                </label>
+                                <div class="flex gap-5">
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="pensao_status" value="Sim" onchange="togglePensaoField(true)"> Sim
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                                        <input type="radio" name="pensao_status" value="Não" checked onchange="togglePensaoField(false)"> Não
+                                    </label>
+                                </div>
+                                <div id="pensao-extra-field" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2.5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Informe o nome do(s) dependente(s)</label>
+                                        <input type="text" id="f-pensao-nomes" placeholder="Nome completo do(s) beneficiário(s)" onchange="syncCandidateToDB()"
+                                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-na-navy outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Para fins de comprovação, anexe aqui o arquivo com o Ofício de Pensão</label>
+                                        <label class="flex items-center justify-between px-3 py-2.5 bg-slate-50 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-na-navy text-xs transition">
+                                            <span id="pensao-oficio-label" class="text-slate-600 truncate"><i class="fa-solid fa-file-pdf mr-1.5 text-na-red"></i> Selecionar Ofício de Pensão (PDF, JPG ou PNG)</span>
+                                            <span class="font-bold text-na-navy ml-2 shrink-0">Anexar</span>
+                                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleInlineFile(this, 'pensao-oficio-label', 'oficioPensao', 'Oficio de Pensao')">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO E: CENSO DE DIVERSIDADE (NÃO OBRIGATÓRIO) -->
+                    <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <h3 class="text-sm font-display font-bold text-na-navy flex items-center gap-2">
+                                <i class="fa-solid fa-people-group text-na-red"></i> Dados Pessoais (Autodeclaratórios e Não Obrigatórios)
+                            </h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 self-start">Opcional / Confidencial</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                            As informações aqui prestadas são autodeclaratórias, confidenciais e serão utilizadas exclusivamente de forma consolidada, para fins de promoção da diversidade, inclusão, equidade e melhoria das práticas internas da empresa. A não resposta não gera qualquer impacto no processo de admissão, contratação ou carreira.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Como você se identifica em relação ao seu gênero?</label>
+                                <select id="f-genero" onchange="syncCandidateToDB()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                    <option value="Prefiro não declarar">Prefiro não declarar</option>
+                                    <option value="Mulher cisgênero" selected>Mulher cisgênero</option>
+                                    <option value="Homem cisgênero">Homem cisgênero</option>
+                                    <option value="Mulher trans">Mulher trans</option>
+                                    <option value="Homem trans">Homem trans</option>
+                                    <option value="Pessoa não-binária">Pessoa não-binária</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Como você se identifica em relação à sua orientação sexual?</label>
+                                <select id="f-orientacao" onchange="syncCandidateToDB()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                    <option value="Prefiro não declarar">Prefiro não declarar</option>
+                                    <option value="Heterossexual" selected>Heterossexual</option>
+                                    <option value="Homossexual">Homossexual</option>
+                                    <option value="Bissexual">Bissexual</option>
+                                    <option value="Pansexual">Pansexual</option>
+                                    <option value="Assexual">Assexual</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================================== -->
+                <!-- ETAPA 2: PERFIL DE ATUAÇÃO E BENEFÍCIOS NOVA ANALÍTICA          -->
+                <!-- =============================================================== -->
+                <div id="step-2" class="wizard-step hidden space-y-6">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-na-red">Passo 2 • Pacote de Benefícios</span>
+                        <h2 class="text-xl sm:text-2xl font-display font-bold text-na-navy mt-1">Perfil de Atuação & Escolha de Benefícios</h2>
+                        <p class="text-sm text-slate-500 mt-1">Selecione seu perfil de contratação para visualizar e escolher os benefícios correspondentes.</p>
+                    </div>
+
+                    <!-- Seletor de Perfil de Atuação -->
+                    <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-na-navy mb-3">
+                            1. Qual é o seu Perfil de Atuação na Nova Analítica? <span class="text-na-red">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="perfil_atuacao" value="CLT - Administrativo / Interno" checked onchange="onProfileChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white transition h-full">
+                                    <p class="font-bold text-xs sm:text-sm">CLT - Adm / Interno</p>
+                                    <p class="text-[11px] opacity-80 mt-1">Ex.: auxiliar, assistente, analista</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="perfil_atuacao" value="CLT - Externo / Operacional / Comercial" onchange="onProfileChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white transition h-full">
+                                    <p class="font-bold text-xs sm:text-sm">CLT - Externo / Operacional</p>
+                                    <p class="text-[11px] opacity-80 mt-1">Ex.: vendedor, químico, assessor/técnico</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="perfil_atuacao" value="Aprendiz" onchange="onProfileChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white transition h-full">
+                                    <p class="font-bold text-xs sm:text-sm">Aprendiz</p>
+                                    <p class="text-[11px] opacity-80 mt-1">Programa Jovem Aprendiz</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="perfil_atuacao" value="Estagiário" onchange="onProfileChange()" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white transition h-full">
+                                    <p class="font-bold text-xs sm:text-sm">Estagiário</p>
+                                    <p class="text-[11px] opacity-80 mt-1">Estágio Técnico ou Superior</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO 1: SAÚDE (PORTO SAÚDE / MEDISERVICE) -->
+                    <div class="border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-lg bg-na-redLight text-na-red flex items-center justify-center">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-na-navy text-base">Convênio Médico (Porto Saúde / Mediservice)</h3>
+                                    <p class="text-xs text-slate-500">Abrangência nacional • SP, RJ e DF: P320 Q COPAR | Demais regiões: BRANCO CR4 APTO</p>
+                                </div>
+                            </div>
+                            <a href="https://www.mediservice.com.br/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-na-navy hover:text-na-red underline">
+                                Acessar site da Mediservice <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_medico" value="Porto Saúde P320" checked onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-sm text-na-navy">Porto Saúde com Odontológico Bronze 10 — Plano P320</p>
+                                    <p id="health-price-desc" class="text-xs text-slate-600 mt-1">
+                                        Desconto mensal em folha: <strong>R$ 79,69 + coparticipação de 30% por evento</strong>.
+                                    </p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_medico" value="Reembolso médico de plano particular (R$ 322,00)" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-sm text-na-navy">Reembolso médico de plano particular (R$ 322,00)</p>
+                                    <p class="text-xs text-slate-600 mt-1">
+                                        Mediante comprovação de titularidade em outro plano médico particular (anexar na etapa de Documentos).
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Inclusão de Dependentes no Plano Médico -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                            <div>
+                                <p class="text-xs font-bold text-na-navy">Gostaria de incluir dependentes no plano de saúde? (R$ 569,23 por dependente + coparticipações)</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">
+                                    Regras: Cônjuge e filhos até 21 anos completos (ou até 24 anos se universitários). Desconto integral em folha. Documentos exigidos: RG, Cartão SUS, Comprovante de Endereço, Certidão de Casamento/Nascimento e Declaração de Saúde (solicitar ao RH).
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="dep_saude" value="Não" checked onchange="updateBenefitState()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-lg border border-slate-300 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white text-xs font-bold text-center transition">Não</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="dep_saude" value="Sim, apenas no plano de saúde" onchange="updateBenefitState()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-lg border border-slate-300 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white text-xs font-bold text-center transition">Sim, apenas no plano de saúde</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="dep_saude" value="Sim, no plano de saúde e odontológico" onchange="updateBenefitState()" class="peer sr-only">
+                                    <div class="p-2.5 rounded-lg border border-slate-300 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy peer-checked:text-white text-xs font-bold text-center transition">Sim, no plano de saúde e odontológico</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO 2: ODONTOLOGIA -->
+                    <div id="dental-section-box" class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-lg bg-na-navy/10 text-na-navy flex items-center justify-center">
+                                <i class="fa-solid fa-tooth"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-na-navy text-base">Plano Odontológico — Caso tenha optado pelo convênio médico</h3>
+                                <p class="text-xs text-slate-500">Apenas o Bronze 10 é custeado pela empresa; caso opte por outros upgrades, a diferença será descontada em folha de pagamento. Para dependentes, o valor é integral (permanência mínima de 12 meses).</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Plano Odontológico Bronze 10 (100% pago pela empresa)" checked onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Plano Odontológico Bronze 10</p>
+                                    <p class="text-xs text-emerald-700 font-bold mt-0.5">100% pago pela empresa, sem desconto em folha</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Upgrade Bronze integral 10 - R$ 12,33" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Upgrade Bronze integral 10</p>
+                                    <p class="text-xs text-slate-600 font-semibold mt-0.5">Diferença em folha: R$ 12,33</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Upgrade Integral Doc 10 - R$ 12,48" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Upgrade Integral Doc 10</p>
+                                    <p class="text-xs text-slate-600 font-semibold mt-0.5">Diferença em folha: R$ 12,48</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Upgrade Prata 10 - R$ 42,31" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Upgrade Prata 10</p>
+                                    <p class="text-xs text-slate-600 font-semibold mt-0.5">Diferença em folha: R$ 42,31</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Upgrade Ouro 10 - R$ 55,67" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Upgrade Ouro 10</p>
+                                    <p class="text-xs text-slate-600 font-semibold mt-0.5">Diferença em folha: R$ 55,67</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="plano_odonto" value="Upgrade Premium 10 - R$ 67,18" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full">
+                                    <p class="font-bold text-xs text-na-navy">Upgrade Premium 10</p>
+                                    <p class="text-xs text-slate-600 font-semibold mt-0.5">Diferença em folha: R$ 67,18</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer sm:col-span-2 lg:col-span-3">
+                                <input type="radio" name="plano_odonto" value="Optei pelo reembolso médico" onchange="updateBenefitState()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition">
+                                    <p class="font-bold text-xs text-na-navy">Optei pelo reembolso médico</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO 3: SEGURO DE VIDA E VALE-TRANSPORTE -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Seguro de Vida -->
+                        <div id="seguro-vida-card" class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <div class="w-8 h-8 rounded-lg bg-na-navy/10 text-na-navy flex items-center justify-center">
+                                        <i class="fa-solid fa-umbrella"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-na-navy text-sm sm:text-base">Seguro de Vida — R$ 13,64 (Desconto em folha)</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-4">Disponível para colaboradores contratados em regime CLT.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="seguro_vida" value="Sim, desejo aderir ao seguro de vida" checked onchange="updateBenefitState()"> Sim, desejo aderir ao seguro de vida
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="seguro_vida" value="Não desejo aderir ao seguro de vida" onchange="updateBenefitState()"> Não desejo aderir ao seguro de vida
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Vale-Transporte -->
+                        <div class="border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <div class="w-8 h-8 rounded-lg bg-na-navy/10 text-na-navy flex items-center justify-center">
+                                        <i class="fa-solid fa-bus"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-na-navy text-sm sm:text-base">Irá solicitar o VT? (Desconto de 6% do salário)</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-4">Conforme legislação vigente.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="vale_transporte" value="Sim, desejo receber o Vale-Transporte" onchange="updateBenefitState()"> Sim, desejo receber o Vale-Transporte
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs font-semibold">
+                                    <input type="radio" name="vale_transporte" value="Não desejo receber o Vale-Transporte" checked onchange="updateBenefitState()"> Não desejo receber o Vale-Transporte
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO 4: BEM-ESTAR E CONVÊNIOS (TOTALPASS, SESC, SENAC) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h3 class="text-sm font-display font-bold text-na-navy mb-3">Bem-estar & Convênios Disponíveis para Adesão Direta</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-na-red">Academias & Bem-estar</span>
+                                    <h4 class="font-bold text-na-navy text-sm mt-0.5">TotalPass</h4>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Familiares ou conhecidos poderão ser incluídos como dependentes (até 3 pessoas por funcionário). Baixe o app TotalPass, informe os dados da Nova Analítica e escolha seu plano no cartão de crédito.
+                                    </p>
+                                </div>
+                                <a href="https://totalpass.com/br/" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center text-xs font-bold text-na-navy hover:text-na-red">
+                                    Acessar site do TotalPass <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-na-red">Lazer, Cultura & Saúde</span>
+                                    <h4 class="font-bold text-na-navy text-sm mt-0.5">Convênio Sesc</h4>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Disponível para adesão e deve ser contratado diretamente pelo próprio funcionário, caso tenha interesse.
+                                    </p>
+                                </div>
+                                <a href="https://www.sesc.com.br/institucional/o-sesc/" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center text-xs font-bold text-na-navy hover:text-na-red">
+                                    Acessar site do Sesc <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-na-red">Educação & Cursos</span>
+                                    <h4 class="font-bold text-na-navy text-sm mt-0.5">Convênio Senac</h4>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Disponível para adesão e deve ser contratado diretamente pelo próprio funcionário, caso tenha interesse.
+                                    </p>
+                                </div>
+                                <a href="https://www.senac.br/" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center text-xs font-bold text-na-navy hover:text-na-red">
+                                    Acessar site do Senac <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================================== -->
+                <!-- ETAPA 3: CHECKLIST E ENVIO DE DOCUMENTOS                        -->
+                <!-- =============================================================== -->
+                <div id="step-3" class="wizard-step hidden space-y-6">
+                    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-na-red">Passo 3 • Lista de Documentos</span>
+                            <h2 class="text-xl sm:text-2xl font-display font-bold text-na-navy mt-1">Documentação para Admissão</h2>
+                            <p class="text-sm text-slate-500 mt-1">Anexe os arquivos legíveis em PDF, JPG ou PNG conforme seu perfil e estado civil.</p>
+                        </div>
+                        <div class="bg-na-navy text-white px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 self-start sm:self-center">
+                            <i class="fa-solid fa-folder-open text-na-red mr-1.5"></i>
+                            <span id="docs-progress-counter">0 de 12 obrigatórios</span>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 1: Documentação Obrigatória (12 itens) -->
+                    <div>
+                        <h3 class="text-sm font-display font-bold uppercase tracking-wider text-na-navy bg-slate-100 px-4 py-2.5 rounded-xl mb-3 flex items-center justify-between">
+                            <span>1. Documentação Obrigatória (12 itens)</span>
+                            <span class="text-[11px] font-semibold text-na-red">Obrigatório</span>
+                        </h3>
+                        <div id="docs-grid-obrigatorios" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- Grupo 2: Documentos Condicionais -->
+                    <div class="pt-4">
+                        <div class="bg-slate-100 px-4 py-2.5 rounded-xl mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <h3 class="text-sm font-display font-bold uppercase tracking-wider text-na-navy">
+                                2. Documentos Condicionais (Conforme Perfil / Estado Civil)
+                            </h3>
+                            <span id="civil-hint-badge" class="text-[11px] font-semibold text-na-navy">Perfil atual: Solteiro (a)</span>
+                        </div>
+                        <div id="docs-grid-condicionais" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- Grupo 3: Dependentes (Filhos até 21 anos) -->
+                    <div class="pt-4">
+                        <h3 class="text-sm font-display font-bold uppercase tracking-wider text-na-navy bg-slate-100 px-4 py-2.5 rounded-xl mb-3 flex items-center justify-between">
+                            <span>3. Dependentes (Filhos com até 21 anos de idade — Se houver)</span>
+                            <span class="text-[11px] font-semibold text-slate-500">Se houver filhos</span>
+                        </h3>
+                        <div id="docs-grid-dependentes" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+                    </div>
+                </div>
+
+                <!-- =============================================================== -->
+                <!-- ETAPA 4: DADOS BANCÁRIOS (ITAÚ) E CONFIRMAÇÃO FINAL             -->
+                <!-- =============================================================== -->
+                <div id="step-4" class="wizard-step hidden space-y-8">
+                    <div class="space-y-5">
+                        <div class="border-b border-slate-200 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-na-red">Passo 4 • Dados Bancários & Finalização</span>
+                            <h2 class="text-xl sm:text-2xl font-display font-bold text-na-navy mt-1">Conta Bancária (Padrão Itaú) & Envio ao RH</h2>
+                            <p class="text-sm text-slate-600 mt-1">
+                                O <strong>Itaú</strong> é o banco padrão da Nova Analítica. <strong>Não aceitamos conta salário de outras empresas.</strong>
+                            </p>
+                        </div>
+
+                        <!-- Seletor: Possui ou Não Possui Conta Itaú -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="itau_status" value="possui" checked onchange="toggleItauOption('possui')" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-na-navy peer-checked:bg-na-navy/5 transition h-full flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-orange-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs">Itaú</div>
+                                    <div>
+                                        <p class="font-bold text-sm text-na-navy">Sim, possuo conta no Banco Itaú</p>
+                                        <p class="text-xs text-slate-500 mt-1">Informar agência, conta e anexar comprovante/cartão.</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="itau_status" value="nao_possui" onchange="toggleItauOption('nao_possui')" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-na-red peer-checked:bg-na-redLight/40 transition h-full flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-na-navy text-white flex items-center justify-center shrink-0 text-sm">
+                                        <i class="fa-solid fa-file-invoice"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm text-na-navy">Não possuo, providenciarei a abertura</p>
+                                        <p class="text-xs text-slate-500 mt-1">Abrir conta online ou baixar Carta Oficial assinada da Nova Analítica.</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Painel A: Já possui conta Itaú -->
+                        <div id="itau-panel-possui" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                            <h3 class="text-sm font-bold text-na-navy">Dados da Conta Itaú (Titularidade Própria)</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Agência (4 dígitos) <span class="text-na-red">*</span></label>
+                                    <input type="text" id="f-itau-ag" placeholder="0000" maxlength="5" onchange="syncCandidateToDB()"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Conta Corrente/Salário com dígito <span class="text-na-red">*</span></label>
+                                    <input type="text" id="f-itau-cc" placeholder="00000-0" onchange="syncCandidateToDB()"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Conta</label>
+                                    <select id="f-itau-tipo" onchange="syncCandidateToDB()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                                        <option value="Conta Corrente Itaú" selected>Conta Corrente Itaú</option>
+                                        <option value="Conta Salário Itaú">Conta Salário Itaú</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">
+                                    Comprovante Bancário (Captura de tela do app Itaú ou foto do cartão) <span class="text-na-red">*</span>
+                                </label>
+                                <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-2.5">
+                                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Segurança:</strong> Oculte informações sensíveis, como a senha e o código de segurança (CVV).
+                                </p>
+                                <label class="flex items-center justify-between p-4 bg-white border-2 border-dashed border-slate-300 hover:border-na-navy rounded-xl cursor-pointer transition">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-image text-na-navy text-xl"></i>
+                                        <div>
+                                            <p id="itau-proof-label" class="text-sm font-bold text-slate-800">Clique para anexar print da conta ou foto do cartão Itaú</p>
+                                            <p class="text-xs text-slate-500">Formatos aceitos: PDF, JPG ou PNG</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3.5 py-1.5 rounded-lg bg-na-navy text-white text-xs font-bold">Selecionar</span>
+                                    <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleInlineFile(this, 'itau-proof-label', 'comprovanteItau', 'Comprovante Banco Itau')">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Painel B: Não possui conta Itaú -->
+                        <div id="itau-panel-nao-possui" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                                <div>
+                                    <h4 class="font-bold text-na-navy text-sm">Opção 1: Abertura Online pelo site oficial do Itaú</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Você pode abrir sua conta corrente digitalmente agora mesmo pelo portal do banco.</p>
+                                </div>
+                                <a href="https://www.itau.com.br/contas/conta-corrente" target="_blank" rel="noopener noreferrer"
+                                    class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center gap-2">
+                                    <span>Abrir conta online no Itaú</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                                <div>
+                                    <h4 class="font-bold text-na-navy text-sm">Opção 2: Carta Oficial Assinada para Abertura de Conta (Agência Itaú)</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Baixe o PDF oficial assinado e carimbado da Nova Analítica para apresentar em qualquer agência.</p>
+                                </div>
+                                <button type="button" onclick="downloadOfficialItauPDF()"
+                                    class="px-4 py-2.5 rounded-xl bg-na-navy hover:bg-na-navyHover text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center gap-2 cursor-pointer">
+                                    <i class="fa-solid fa-file-pdf text-na-red"></i>
+                                    <span>Baixar carta modelo (PDF)</span>
+                                </button>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Anexar protocolo de abertura ou carta assinada (quando disponível)</label>
+                                <label class="flex items-center justify-between p-3.5 bg-white border border-dashed border-slate-300 rounded-xl cursor-pointer hover:border-na-navy text-xs">
+                                    <span id="itau-carta-upload-label" class="text-slate-600"><i class="fa-solid fa-paperclip mr-1 text-na-navy"></i> Anexar comprovante de abertura / carta (opcional agora)</span>
+                                    <span class="font-bold text-na-navy">Anexar</span>
+                                    <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="handleInlineFile(this, 'itau-carta-upload-label', 'comprovanteItau', 'Protocolo Abertura Itau')">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Consolidado & Declaração de Veracidade -->
+                    <div class="border-t border-slate-200 pt-6 space-y-5">
+                        <div>
+                            <h3 class="text-base font-display font-bold text-na-navy">Conferência Final & Envio ao Departamento Pessoal</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Revise seus dados principais e confirme a declaração abaixo para concluir o envio.</p>
+                        </div>
+
+                        <div id="final-review-summary" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs sm:text-sm"></div>
+
+                        <label class="flex items-start gap-3 p-4 rounded-xl bg-na-navy/5 border border-na-navy/15 cursor-pointer select-none">
+                            <input type="checkbox" id="final-terms-check" class="mt-0.5 w-4 h-4 text-na-navy rounded border-slate-300">
+                            <span class="text-xs sm:text-sm text-slate-700 font-medium">
+                                Declaro que todas as informações preenchidas na Ficha de Registro e os documentos anexados são verdadeiros e autênticos, autorizando o Departamento Pessoal da <strong>Nova Analítica</strong> a prosseguir com o registro contratual.
+                            </span>
+                        </label>
+
+                        <div id="submission-success-banner" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 text-center space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto text-xl">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 class="text-lg font-display font-bold text-emerald-900">Admissão Enviada com Sucesso!</h3>
+                            <p class="text-sm text-emerald-800">
+                                Protocolo: <strong id="submission-protocol">#NA-2026-8841</strong> • Seus dados foram registrados com sucesso para conferência do Departamento Pessoal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Navegação Inferior -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-between items-center gap-3">
+                    <button type="button" id="btn-prev-step" onclick="prevStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition hidden">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Etapa Anterior
+                    </button>
+                    <div class="hidden sm:block"></div>
+                    <button type="button" id="btn-next-step" onclick="nextStep()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-na-navy hover:bg-na-navyHover text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <span>Salvar e Continuar</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button type="button" id="btn-finish-onboarding" onclick="submitCandidateOnboarding()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-na-red hover:bg-na-redDark text-white font-bold text-sm shadow-md transition hidden flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span id="btn-finish-text">Concluir e Enviar Admissão para o RH</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 2. VISÃO RH / DEPARTAMENTO PESSOAL (DASHBOARD GERENCIAL)              -->
+        <!-- ===================================================================== -->
+        <section id="view-hr" class="hidden transition-opacity duration-300 space-y-6">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-na-red">Departamento Pessoal • Nova Analítica</span>
+                    <h1 class="text-2xl sm:text-3xl font-display font-extrabold text-na-navy">Gestão de Admissões</h1>
+                    <p class="text-sm text-slate-500 mt-0.5">Acompanhe fichas de registro, valide documentos, confira benefícios e gerencie admissões.</p>
+                </div>
+                <button type="button" onclick="openInviteModal()" class="w-full sm:w-auto px-5 py-2.5 bg-na-red hover:bg-na-redDark text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Novo Candidato / Convite</span>
+                </button>
+            </div>
+
+            <!-- KPIs / Indicadores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-na-navy">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total em Admissão</p>
+                        <p class="text-2xl font-display font-extrabold text-na-navy mt-1" id="kpi-total">4</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-na-navy/10 text-na-navy flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-blue-600">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Aguardando Revisão</p>
+                        <p class="text-2xl font-display font-extrabold text-blue-700 mt-1" id="kpi-review">1</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-amber-500">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Documentação Pendente</p>
+                        <p class="text-2xl font-display font-extrabold text-amber-600 mt-1" id="kpi-pending">2</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-emerald-600">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Concluídos</p>
+                        <p class="text-2xl font-display font-extrabold text-emerald-600 mt-1" id="kpi-completed">1</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela de Candidatos -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterCandidates('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-na-navy text-white transition">Todos</button>
+                        <button onclick="filterCandidates('Aguardando Revisão')" data-filter="Aguardando Revisão" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Aguardando Revisão</button>
+                        <button onclick="filterCandidates('Documentação Pendente')" data-filter="Documentação Pendente" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Documentação Pendente</button>
+                        <button onclick="filterCandidates('Concluído')" data-filter="Concluído" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Concluídos</button>
+                    </div>
+
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="hr-search-input" onkeyup="renderHRTable()" placeholder="Buscar por nome, cargo ou perfil..."
+                            class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-na-navy outline-none">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-6">Colaborador / Cargo</th>
+                                <th class="py-3.5 px-4">Perfil de Atuação</th>
+                                <th class="py-3.5 px-4">Progresso</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-6 text-right">Dossiê</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hr-candidates-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DOSSIÊ COMPLETO DO CANDIDATO (VISÃO RH)                      -->
+    <!-- ===================================================================== -->
+    <div id="modal-dossier" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-na-navy text-white flex justify-between items-center">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider text-na-red font-bold">Dossiê Digital de Admissão • Nova Analítica</span>
+                    <h3 class="text-lg sm:text-xl font-display font-bold" id="dossier-name">Nome do Candidato</h3>
+                    <p class="text-xs text-slate-300" id="dossier-subtitle">Cargo • Perfil de Atuação</p>
+                </div>
+                <button onclick="closeDossierModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-100 px-6 pt-3 border-b border-slate-200 flex gap-2 overflow-x-auto">
+                <button onclick="switchDossierTab('ficha')" id="tab-btn-ficha" class="dossier-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-na-navy border-t border-x border-slate-200">
+                    <i class="fa-solid fa-id-card mr-1.5"></i> Ficha de Registro
+                </button>
+                <button onclick="switchDossierTab('docs')" id="tab-btn-docs" class="dossier-tab-btn px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-na-navy">
+                    <i class="fa-solid fa-folder-open mr-1.5"></i> Documentos Enviados
+                </button>
+                <button onclick="switchDossierTab('beneficios')" id="tab-btn-beneficios" class="dossier-tab-btn px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-na-navy">
+                    <i class="fa-solid fa-heart-pulse mr-1.5"></i> Benefícios & Folha
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-grow space-y-5 text-sm">
+                <div id="dossier-panel-ficha" class="space-y-4"></div>
+                <div id="dossier-panel-docs" class="hidden space-y-2.5"></div>
+                <div id="dossier-panel-beneficios" class="hidden space-y-4"></div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <button type="button" onclick="downloadOfficialItauPDF()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-na-navy text-na-navy text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-file-pdf text-na-red"></i> Baixar Carta Banco Itaú (PDF)
+                </button>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button type="button" onclick="closeDossierModal()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white">Fechar</button>
+                    <button type="button" onclick="approveCandidateAdmission()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-check-double"></i> Aprovar Admissão
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: NOVO CANDIDATO / GERADOR DE CONVITE (VISÃO RH)               -->
+    <!-- ===================================================================== -->
+    <div id="modal-invite" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-na-navy text-white flex justify-between items-center">
+                <h3 class="text-base font-display font-bold"><i class="fa-solid fa-paper-plane text-na-red mr-2"></i>Convidar Novo Candidato</h3>
+                <button onclick="closeInviteModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nome completo do candidato *</label>
+                    <input type="text" id="inv-nome" placeholder="Ex: Gabriel Martins Ferreira" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">E-mail pessoal *</label>
+                    <input type="email" id="inv-email" placeholder="gabriel.ferreira@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Cargo *</label>
+                        <input type="text" id="inv-cargo" placeholder="Ex: Assessor Técnico" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Perfil de Atuação *</label>
+                        <select id="inv-perfil" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                            <option value="CLT - Administrativo / Interno">CLT - Adm / Interno</option>
+                            <option value="CLT - Externo / Operacional / Comercial">CLT - Externo / Operacional</option>
+                            <option value="Aprendiz">Aprendiz</option>
+                            <option value="Estagiário">Estagiário</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="invite-link-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                    <p class="text-xs font-bold text-emerald-800 mb-1.5"><i class="fa-solid fa-link mr-1"></i> Link exclusivo gerado para envio (prazo 24h):</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="invite-url-input" readonly class="w-full text-xs bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-slate-700">
+                        <button type="button" onclick="copyInviteLink()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shrink-0">Copiar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+                <button onclick="closeInviteModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-white">Fechar</button>
+                <button onclick="createNewCandidateInvite()" class="px-5 py-2 rounded-xl bg-na-red hover:bg-na-redDark text-white text-xs font-bold shadow-sm">Gerar Link de Admissão</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RODAPÉ INSTITUCIONAL ==================== -->
+    <footer class="bg-na-navy text-slate-300 py-6 mt-12 border-t-4 border-na-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs gap-3">
+            <div>
+                <p class="font-bold text-white">Nova Analítica Importação e Exportação Ltda.</p>
+                <p class="text-slate-400 mt-0.5">CNPJ: 67.774.679/0002-28 • Diadema / SP • Conformidade LGPD (Lei nº 13.709/2018)</p>
+            </div>
+            <div class="flex items-center gap-4 text-slate-400">
+                <span><i class="fa-solid fa-lock text-na-red mr-1"></i> Ambiente Seguro DP/RH</span>
+                <span>www.analiticaweb.com.br</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
+    <script>
+        // =========================================================================
+        // 1. COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (GERADA NO PASSO 3 DO GUIA):
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwp_jfguhtL7dbyNqzZJTvl4mGTFn8G7VV2hOVeTcVTuSQ_xNY8O7NTUNQ9BiP9JGR/exec";
+
+        // =========================================================================
+        // 2. COLE AQUI O LINK DO SEU PDF ASSINADO DA CARTA ITAÚ NO GOOGLE DRIVE:
+        //    (Compartilhar -> Qualquer pessoa com o link -> Copiar link)
+        // =========================================================================
+        const CARTA_ITAU_DRIVE_URL = "https://drive.google.com/file/d/1X3klOGf1VNMf91RazVyTySeGw9-xcmQG/view?usp=sharing";
+
+        // Armazena os arquivos reais selecionados pelo candidato em Base64 para envio ao Drive
+        const uploadedFilesPayload = {};
+
+        let currentStep = 1;
+        const totalSteps = 4;
+        let currentHRFilter = 'all';
+        let activeDossierCandidateId = null;
+
+        const initialDocsTemplate = [
+            // 12 Obrigatórios
+            { id: 'doc-ctps-print', group: 'obrigatorios', name: 'Carteira de Trabalho Digital (Captura de tela do app)', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-ctps-pdf', group: 'obrigatorios', name: 'Contratos da Carteira de Trabalho Digital (PDF exportado do app, mesmo em branco)', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-rg', group: 'obrigatorios', name: 'Cópia do RG', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-cpf', group: 'obrigatorios', name: 'Cópia do CPF', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-receita', group: 'obrigatorios', name: 'Comprovante de Situação Cadastral no CPF (Receita Federal)', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-selfie', group: 'obrigatorios', name: 'Foto (Selfie com fundo claro e boa iluminação)', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-residencia', group: 'obrigatorios', name: 'Comprovante de residência atualizado', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-titulo', group: 'obrigatorios', name: 'Título de eleitor', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-pis', group: 'obrigatorios', name: 'Inscrição no PIS/Pasep', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-escolaridade', group: 'obrigatorios', name: 'Cópia do comprovante de escolaridade', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-sus', group: 'obrigatorios', name: 'Cartão do SUS (Cópia ou captura de tela do app Conecte SUS)', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+            { id: 'doc-covid', group: 'obrigatorios', name: 'Cópia do Comprovante de Vacinação contra a COVID', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' },
+
+            // 6 Condicionais
+            { id: 'cond-cnh', group: 'condicionais', name: 'Cópia da CNH — Se possuir', status: 'pending', fileName: '', hrStatus: 'Opcional', obs: '' },
+            { id: 'cond-reservista', group: 'condicionais', name: 'Certidão de alistamento militar ou reservista — Quando aplicável', status: 'pending', fileName: '', hrStatus: 'Opcional', obs: '' },
+            { id: 'cond-classe', group: 'condicionais', name: 'Cópia do Órgão de Classe (CRQ, CREA, CRC, etc.) — Se possuir registro', status: 'pending', fileName: '', hrStatus: 'Opcional', obs: '' },
+            { id: 'cond-nascimento', group: 'condicionais', name: 'Certidão de nascimento — Caso seja solteiro(a)', status: 'pending', fileName: '', hrStatus: 'Condicional', obs: '' },
+            { id: 'cond-casamento', group: 'condicionais', name: 'Certidão de casamento — Caso seja casado(a)', status: 'pending', fileName: '', hrStatus: 'Condicional', obs: '' },
+            { id: 'cond-plano', group: 'condicionais', name: 'Comprovante de Plano Médico Particular — Caso opte pelo reembolso médico', status: 'pending', fileName: '', hrStatus: 'Condicional', obs: '' },
+
+            // 3 Dependentes
+            { id: 'dep-nasc', group: 'dependentes', name: 'Cópia da certidão de nascimento dos filhos (até 21 anos)', status: 'pending', fileName: '', hrStatus: 'Se houver', obs: '' },
+            { id: 'dep-rg', group: 'dependentes', name: 'Cópia do RG dos filhos', status: 'pending', fileName: '', hrStatus: 'Se houver', obs: '' },
+            { id: 'dep-cpf', group: 'dependentes', name: 'Cópia do CPF dos filhos', status: 'pending', fileName: '', hrStatus: 'Se houver', obs: '' }
+        ];
+
+        let candidatesDB = [
+            {
+                id: 1,
+                name: 'Novo(a) Colaborador(a)',
+                role: 'Em preenchimento',
+                perfil: 'CLT - Administrativo / Interno',
+                status: 'Documentação Pendente',
+                progress: 25,
+                ficha: {
+                    lgpd: 'Estou de acordo',
+                    celular: '',
+                    email: '',
+                    emailResp: '',
+                    nascimento: '',
+                    cep: '',
+                    endereco: '',
+                    rg: '',
+                    cpf: '',
+                    pis: '',
+                    ctps: '',
+                    estadoCivil: 'Solteiro (a)',
+                    raca: 'Pardo (a)',
+                    pcd: 'Não',
+                    pcdTipo: 'Não possuo',
+                    laudoPcD: '',
+                    acessibilidade: 'Não',
+                    acessDetalhe: '',
+                    calcado: '37',
+                    veiculo: 'Não',
+                    veiculoPlaca: '',
+                    veiculoModelo: '',
+                    veiculoCor: '',
+                    depIR: 'Não',
+                    depIRNomes: '',
+                    pensao: 'Não',
+                    pensaoNomes: '',
+                    oficioPensao: '',
+                    genero: 'Mulher cisgênero',
+                    orientacao: 'Heterossexual'
+                },
+                banco: {
+                    possuiItau: 'Sim, possuo conta no Banco Itaú',
+                    agencia: '',
+                    conta: '',
+                    tipo: 'Conta Corrente Itaú',
+                    comprovante: 'Pendente'
+                },
+                beneficios: {
+                    planoMedico: 'Porto Saúde P320',
+                    depSaude: 'Não',
+                    planoOdonto: 'Plano Odontológico Bronze 10 (100% pago pela empresa)',
+                    seguroVida: 'Sim, desejo aderir ao seguro de vida',
+                    valeTransporte: 'Não desejo receber o Vale-Transporte'
+                },
+                docs: JSON.parse(JSON.stringify(initialDocsTemplate))
+            },
+            {
+                id: 2,
+                name: 'Rodrigo Almeida Vasconcelos',
+                role: 'Técnico Eletrônico de Campo',
+                perfil: 'CLT - Externo / Operacional / Comercial',
+                status: 'Aguardando Revisão',
+                progress: 100,
+                ficha: {
+                    lgpd: 'Estou de acordo',
+                    celular: '(11) 99123-8877',
+                    email: 'rodrigo.vasconcelos@email.com',
+                    emailResp: '',
+                    nascimento: '1991-03-22',
+                    cep: '04131-000',
+                    endereco: 'Rua Assungui, 510 - Vila Gumercindo, São Paulo/SP',
+                    rg: '35.719.204-8',
+                    cpf: '362.819.440-15',
+                    pis: '170.44912.88-1',
+                    ctps: '7712904 / Série 0021-SP',
+                    estadoCivil: 'Casado (a)',
+                    raca: 'Branco (a)',
+                    pcd: 'Não',
+                    pcdTipo: 'Não possuo',
+                    laudoPcD: '',
+                    acessibilidade: 'Não',
+                    acessDetalhe: '',
+                    calcado: '42',
+                    veiculo: 'Sim',
+                    veiculoPlaca: 'FGH-8J91',
+                    veiculoModelo: 'Fiat Strada',
+                    veiculoCor: 'Branca',
+                    depIR: 'Sim',
+                    depIRNomes: 'Helena Vasconcelos (Filha - 3 anos)',
+                    pensao: 'Não',
+                    pensaoNomes: '',
+                    oficioPensao: '',
+                    genero: 'Homem cisgênero',
+                    orientacao: 'Heterossexual'
+                },
+                banco: {
+                    possuiItau: 'Sim, possuo conta no Banco Itaú',
+                    agencia: '0333',
+                    conta: '91023-4',
+                    tipo: 'Conta Corrente Itaú',
+                    comprovante: 'cartao_itau_rodrigo.pdf'
+                },
+                beneficios: {
+                    planoMedico: 'Porto Saúde P320',
+                    depSaude: 'Sim, no plano de saúde e odontológico',
+                    planoOdonto: 'Upgrade Prata 10 - R$ 42,31',
+                    seguroVida: 'Sim, desejo aderir ao seguro de vida',
+                    valeTransporte: 'Não desejo receber o Vale-Transporte'
+                },
+                docs: [
+                    { id: 'd1', group: 'obrigatorios', name: 'Carteira de Trabalho Digital (Captura de tela)', status: 'uploaded', fileName: 'ctps_rodrigo.jpg', hrStatus: 'Aprovado', obs: '' },
+                    { id: 'd2', group: 'obrigatorios', name: 'Contratos da CTPS Digital (PDF)', status: 'uploaded', fileName: 'contratos_rodrigo.pdf', hrStatus: 'Aguardando Validação', obs: '' },
+                    { id: 'd3', group: 'obrigatorios', name: 'Cópia do RG e CPF', status: 'uploaded', fileName: 'docs_rodrigo.pdf', hrStatus: 'Aprovado', obs: '' },
+                    { id: 'd4', group: 'condicionais', name: 'Certidão de Casamento e CNH', status: 'uploaded', fileName: 'casamento_cnh.pdf', hrStatus: 'Aguardando Validação', obs: '' },
+                    { id: 'd5', group: 'dependentes', name: 'Certidão de Nascimento Filha (Helena)', status: 'uploaded', fileName: 'certidao_helena.pdf', hrStatus: 'Aprovado', obs: '' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Beatriz Nogueira Ramos',
+                role: 'Estagiária de Controle de Qualidade',
+                perfil: 'Estagiário',
+                status: 'Documentação Pendente',
+                progress: 60,
+                ficha: {
+                    lgpd: 'Estou de acordo',
+                    celular: '(11) 97445-1029',
+                    email: 'beatriz.ramos@email.com',
+                    emailResp: '',
+                    nascimento: '2003-11-05',
+                    cep: '09750-000',
+                    endereco: 'Rua Marechal Deodoro, 890 - Centro, São Bernardo do Campo/SP',
+                    rg: '52.109.883-1',
+                    cpf: '491.220.778-30',
+                    pis: '204.88192.00-9',
+                    ctps: 'Digital',
+                    estadoCivil: 'Solteiro (a)',
+                    raca: 'Negro (a)',
+                    pcd: 'Não',
+                    pcdTipo: 'Não possuo',
+                    laudoPcD: '',
+                    acessibilidade: 'Não',
+                    acessDetalhe: '',
+                    calcado: '36',
+                    veiculo: 'Não',
+                    veiculoPlaca: '',
+                    veiculoModelo: '',
+                    veiculoCor: '',
+                    depIR: 'Não',
+                    depIRNomes: '',
+                    pensao: 'Não',
+                    pensaoNomes: '',
+                    oficioPensao: '',
+                    genero: 'Mulher cisgênero',
+                    orientacao: 'Bissexual'
+                },
+                banco: {
+                    possuiItau: 'Não possuo, providenciarei abertura',
+                    agencia: 'Aguardando',
+                    conta: 'Aguardando',
+                    tipo: 'Abertura via Carta Itaú',
+                    comprovante: 'Pendente'
+                },
+                beneficios: {
+                    planoMedico: 'Porto Saúde P320',
+                    depSaude: 'Não',
+                    planoOdonto: 'Plano Odontológico Bronze 10 (100% pago pela empresa)',
+                    seguroVida: 'Não aplicável (Estágio)',
+                    valeTransporte: 'Sim, desejo receber o Vale-Transporte'
+                },
+                docs: [
+                    { id: 'b1', group: 'obrigatorios', name: 'RG, CPF e Comprovante de Residência', status: 'uploaded', fileName: 'pessoais_beatriz.pdf', hrStatus: 'Aprovado', obs: '' },
+                    { id: 'b2', group: 'obrigatorios', name: 'Comprovante de Escolaridade / Matrícula', status: 'uploaded', fileName: 'declaracao_faculdade.pdf', hrStatus: 'Aprovado', obs: '' },
+                    { id: 'b3', group: 'obrigatorios', name: 'Cartão do SUS e Vacina COVID', status: 'pending', fileName: '', hrStatus: 'Não enviado', obs: '' }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Carlos Eduardo Mendonça',
+                role: 'Analista Administrativo Sênior',
+                perfil: 'CLT - Administrativo / Interno',
+                status: 'Concluído',
+                progress: 100,
+                ficha: {
+                    lgpd: 'Estou de acordo',
+                    celular: '(11) 98211-3344',
+                    email: 'carlos.mendonca@email.com',
+                    emailResp: '',
+                    nascimento: '1988-06-19',
+                    cep: '04131-000',
+                    endereco: 'Rua Vergueiro, 4120 - Vila Mariana, São Paulo/SP',
+                    rg: '29.884.112-0',
+                    cpf: '310.554.998-42',
+                    pis: '125.77841.22-0',
+                    ctps: '449102 / Série 0015-SP',
+                    estadoCivil: 'Casado (a)',
+                    raca: 'Branco (a)',
+                    pcd: 'Não',
+                    pcdTipo: 'Não possuo',
+                    laudoPcD: '',
+                    acessibilidade: 'Não',
+                    acessDetalhe: '',
+                    calcado: '41',
+                    veiculo: 'Sim',
+                    veiculoPlaca: 'XYZ-9A88',
+                    veiculoModelo: 'Toyota Corolla',
+                    veiculoCor: 'Preto',
+                    depIR: 'Não',
+                    depIRNomes: '',
+                    pensao: 'Não',
+                    pensaoNomes: '',
+                    oficioPensao: '',
+                    genero: 'Homem cisgênero',
+                    orientacao: 'Heterossexual'
+                },
+                banco: {
+                    possuiItau: 'Sim, possuo conta no Banco Itaú',
+                    agencia: '0333',
+                    conta: '11290-8',
+                    tipo: 'Conta Corrente Itaú',
+                    comprovante: 'comprovante_itau_carlos.pdf'
+                },
+                beneficios: {
+                    planoMedico: 'Reembolso médico de plano particular (R$ 322,00)',
+                    depSaude: 'Não',
+                    planoOdonto: 'Optei pelo reembolso médico',
+                    seguroVida: 'Sim, desejo aderir ao seguro de vida',
+                    valeTransporte: 'Não desejo receber o Vale-Transporte'
+                },
+                docs: [
+                    { id: 'c1', group: 'obrigatorios', name: 'Kit Completo de Documentos Obrigatórios', status: 'uploaded', fileName: 'dossie_completo_carlos.pdf', hrStatus: 'Aprovado', obs: '' },
+                    { id: 'c2', group: 'condicionais', name: 'Comprovante de Plano Médico Particular (Reembolso)', status: 'uploaded', fileName: 'boleto_plano_particular.pdf', hrStatus: 'Aprovado', obs: '' }
+                ]
+            }
+        ];
+
+        // ==================== LEITURA DE ARQUIVOS EM BASE64 PARA O GOOGLE DRIVE ====================
+        function readFileToPayload(file, key, rotulo) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result.split(',')[1];
+                uploadedFilesPayload[key] = {
+                    rotulo: rotulo,
+                    nomeArquivo: file.name,
+                    mimeType: file.type || 'application/pdf',
+                    base64: base64Data
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== ATALHOS DO BANNER DE BOAS-VINDAS ====================
+        function startAdmissionFlow() {
+            currentStep = 1;
+            updateWizardUI();
+            const anchor = document.getElementById('wizard-anchor');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Preencha sua Ficha de Registro na Etapa 1.', 'info');
+        }
+
+        function consultDocumentsFlow() {
+            currentStep = 3;
+            updateWizardUI();
+            const anchor = document.getElementById('wizard-anchor');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Exibindo Checklist Completo de Documentos (Etapa 3).', 'info');
+        }
+
+        // ==================== ALTERNÂNCIA DE VISÃO (CANDIDATO / RH) ====================
+        function switchView(view) {
+            const candSec = document.getElementById('view-candidate');
+            const hrSec = document.getElementById('view-hr');
+            const btnCand = document.getElementById('btn-view-candidate');
+            const btnHR = document.getElementById('btn-view-hr');
+
+            if (view === 'candidate') {
+                candSec.classList.remove('hidden');
+                hrSec.classList.add('hidden');
+                btnCand.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-na-navy text-white shadow-sm';
+                btnHR.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-slate-600 hover:text-na-navy';
+            } else {
+                syncCandidateToDB();
+                hrSec.classList.remove('hidden');
+                candSec.classList.add('hidden');
+                btnHR.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 bg-na-navy text-white shadow-sm';
+                btnCand.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 text-slate-600 hover:text-na-navy';
+                renderHRTable();
+                updateHRKPIs();
+            }
+        }
+
+        // ==================== SINCRONIZAÇÃO EM TEMPO REAL DO CANDIDATO 1 ====================
+        function syncCandidateToDB() {
+            const cand = candidatesDB.find(c => c.id === 1);
+            if (!cand) return;
+
+            cand.name = document.getElementById('f-nome').value.trim() || 'Novo(a) Colaborador(a)';
+            const perfilRadio = document.querySelector('input[name="perfil_atuacao"]:checked');
+            if (perfilRadio) cand.perfil = perfilRadio.value;
+
+            const lgpdRadio = document.querySelector('input[name="lgpd_consent"]:checked');
+            const pcdRadio = document.querySelector('input[name="pcd_status"]:checked');
+            const acessRadio = document.querySelector('input[name="acess_status"]:checked');
+            const veicRadio = document.querySelector('input[name="veiculo_status"]:checked');
+            const depIRRadio = document.querySelector('input[name="dep_ir_status"]:checked');
+            const pensaoRadio = document.querySelector('input[name="pensao_status"]:checked');
+
+            const prevLaudo = cand.ficha.laudoPcD || '';
+            const prevOficio = cand.ficha.oficioPensao || '';
+
+            cand.ficha = {
+                nome: cand.name,
+                lgpd: lgpdRadio && lgpdRadio.value === 'agree' ? 'Estou de acordo' : 'Não estou de acordo',
+                celular: document.getElementById('f-celular').value,
+                email: document.getElementById('f-email').value,
+                emailResp: document.getElementById('f-email-resp').value,
+                nascimento: document.getElementById('f-nascimento').value,
+                cep: document.getElementById('f-cep').value,
+                endereco: document.getElementById('f-endereco').value,
+                rg: document.getElementById('f-rg').value,
+                cpf: document.getElementById('f-cpf').value,
+                pis: document.getElementById('f-pis').value,
+                ctps: document.getElementById('f-ctps').value,
+                estadoCivil: document.getElementById('f-estadocivil').value,
+                raca: document.getElementById('f-raca').value,
+                pcd: pcdRadio ? pcdRadio.value : 'Não',
+                pcdTipo: document.getElementById('f-pcd-tipo').value,
+                laudoPcD: prevLaudo,
+                acessibilidade: acessRadio ? acessRadio.value : 'Não',
+                acessDetalhe: acessRadio && acessRadio.value === 'Sim' ? document.getElementById('f-acess-detalhe').value : '',
+                calcado: document.getElementById('f-calcado').value,
+                veiculo: veicRadio ? veicRadio.value : 'Não',
+                veiculoPlaca: veicRadio && veicRadio.value === 'Sim' ? document.getElementById('f-veiculo-placa').value : '',
+                veiculoModelo: veicRadio && veicRadio.value === 'Sim' ? document.getElementById('f-veiculo-modelo').value : '',
+                veiculoCor: veicRadio && veicRadio.value === 'Sim' ? document.getElementById('f-veiculo-cor').value : '',
+                depIR: depIRRadio ? depIRRadio.value : 'Não',
+                depIRNomes: depIRRadio && depIRRadio.value === 'Sim' ? document.getElementById('f-dep-ir-nomes').value : '',
+                pensao: pensaoRadio ? pensaoRadio.value : 'Não',
+                pensaoNomes: pensaoRadio && pensaoRadio.value === 'Sim' ? document.getElementById('f-pensao-nomes').value : '',
+                oficioPensao: prevOficio,
+                genero: document.getElementById('f-genero').value,
+                orientacao: document.getElementById('f-orientacao').value
+            };
+
+            const itauRadio = document.querySelector('input[name="itau_status"]:checked');
+            if (itauRadio && itauRadio.value === 'possui') {
+                cand.banco.possuiItau = 'Sim, possuo conta no Banco Itaú';
+                cand.banco.agencia = document.getElementById('f-itau-ag').value;
+                cand.banco.conta = document.getElementById('f-itau-cc').value;
+                cand.banco.tipo = document.getElementById('f-itau-tipo').value;
+            } else {
+                cand.banco.possuiItau = 'Não possuo, providenciarei abertura';
+                cand.banco.agencia = 'Abertura via Carta Itaú';
+                cand.banco.conta = 'Aguardando';
+                cand.banco.tipo = 'Conta Corrente / Salário Itaú';
+            }
+
+            const medRadio = document.querySelector('input[name="plano_medico"]:checked');
+            const depSaudeRadio = document.querySelector('input[name="dep_saude"]:checked');
+            const odontoRadio = document.querySelector('input[name="plano_odonto"]:checked');
+            const segRadio = document.querySelector('input[name="seguro_vida"]:checked');
+            const vtRadio = document.querySelector('input[name="vale_transporte"]:checked');
+
+            cand.beneficios = {
+                planoMedico: medRadio ? medRadio.value : 'Porto Saúde P320',
+                depSaude: depSaudeRadio ? depSaudeRadio.value : 'Não',
+                planoOdonto: odontoRadio ? odontoRadio.value : 'Plano Odontológico Bronze 10 (100% pago pela empresa)',
+                seguroVida: (cand.perfil === 'Estagiário' || cand.perfil === 'Aprendiz') ? 'Não aplicável ao perfil' : (segRadio ? segRadio.value : 'Sim, desejo aderir ao seguro de vida'),
+                valeTransporte: vtRadio ? vtRadio.value : 'Não desejo receber o Vale-Transporte'
+            };
+        }
+
+        // ==================== NAVEGAÇÃO DO WIZARD (4 ETAPAS) ====================
+        function goToStep(step) {
+            if (step < 1 || step > totalSteps) return;
+            syncCandidateToDB();
+            currentStep = step;
+            updateWizardUI();
+            if (currentStep === 4) {
+                populateFinalReview();
+            }
+        }
+
+        function nextStep() {
+            syncCandidateToDB();
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateWizardUI();
+                showToast('Avançando para a próxima etapa!', 'info');
+                if (currentStep === 4) {
+                    populateFinalReview();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateWizardUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                const lgpd = document.querySelector('input[name="lgpd_consent"]:checked');
+                if (!lgpd || lgpd.value !== 'agree') {
+                    showToast('Para prosseguir com a admissão, é necessário marcar "Estou de acordo" no Termo LGPD.', 'error');
+                    return false;
+                }
+                const nome = document.getElementById('f-nome').value.trim();
+                const cpf = document.getElementById('f-cpf').value.trim();
+                const rg = document.getElementById('f-rg').value.trim();
+                const email = document.getElementById('f-email').value.trim();
+                if (!nome || cpf.length < 14 || !rg || !email) {
+                    showToast('Preencha todos os campos obrigatórios (*) da Ficha de Registro.', 'error');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function updateWizardUI() {
+            const stepTitles = [
+                'Etapa 1 de 4 — Termo LGPD e Ficha de Registro',
+                'Etapa 2 de 4 — Perfil de Atuação e Benefícios',
+                'Etapa 3 de 4 — Checklist e Envio de Documentos',
+                'Etapa 4 de 4 — Dados Bancários (Itaú) e Envio Final'
+            ];
+
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById(`step-${i}`).classList.toggle('hidden', i !== currentStep);
+            }
+
+            const pct = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('wizard-progress-bar').style.width = `${pct}%`;
+            document.getElementById('step-indicator-text').textContent = stepTitles[currentStep - 1];
+            document.getElementById('step-percentage-text').textContent = `${pct}% concluído`;
+
+            document.querySelectorAll('.step-nav-btn').forEach(btn => {
+                const s = parseInt(btn.getAttribute('data-step'));
+                const circle = btn.querySelector('.step-circle');
+                const label = btn.querySelector('span');
+
+                if (s < currentStep) {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-600 text-white shadow-sm transition-all';
+                    circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    label.className = 'text-[10px] sm:text-xs font-bold mt-2 text-emerald-700 leading-tight';
+                } else if (s === currentStep) {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-na-navy text-white shadow-md ring-4 ring-na-red/20 transition-all';
+                    circle.textContent = s;
+                    label.className = 'text-[10px] sm:text-xs font-extrabold mt-2 text-na-navy leading-tight';
+                } else {
+                    circle.className = 'step-circle w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 border border-slate-300 transition-all';
+                    circle.textContent = s;
+                    label.className = 'text-[10px] sm:text-xs font-medium mt-2 text-slate-500 leading-tight';
+                }
+            });
+
+            document.getElementById('btn-prev-step').classList.toggle('hidden', currentStep === 1);
+            document.getElementById('btn-next-step').classList.toggle('hidden', currentStep === totalSteps);
+            document.getElementById('btn-finish-onboarding').classList.toggle('hidden', currentStep !== totalSteps);
+        }
+
+        // ==================== CAMPOS CONDICIONAIS DA ETAPA 1 ====================
+        function onCivilStatusChange() {
+            const val = document.getElementById('f-estadocivil').value;
+            document.getElementById('civil-hint-badge').textContent = `Perfil atual: ${val}`;
+            renderCandidateDocuments();
+            syncCandidateToDB();
+        }
+
+        function onPcDStatusChange() {
+            const pcd = document.querySelector('input[name="pcd_status"]:checked').value;
+            const tipoSelect = document.getElementById('f-pcd-tipo');
+            if (pcd === 'Não') {
+                tipoSelect.value = 'Não possuo';
+            } else if (tipoSelect.value === 'Não possuo') {
+                tipoSelect.value = 'Física';
+            }
+            syncCandidateToDB();
+        }
+
+        function toggleAcessField(show) {
+            document.getElementById('acess-extra-field').classList.toggle('hidden', !show);
+            syncCandidateToDB();
+        }
+
+        function toggleVeiculoField(show) {
+            document.getElementById('veiculo-extra-field').classList.toggle('hidden', !show);
+            syncCandidateToDB();
+        }
+
+        function toggleDepIRField(show) {
+            document.getElementById('dep-ir-extra-field').classList.toggle('hidden', !show);
+            syncCandidateToDB();
+        }
+
+        function togglePensaoField(show) {
+            document.getElementById('pensao-extra-field').classList.toggle('hidden', !show);
+            syncCandidateToDB();
+        }
+
+        function handleInlineFile(input, labelId, docKey, rotuloDrive) {
+            if (!input.files || !input.files[0]) return;
+            const file = input.files[0];
+            document.getElementById(labelId).innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>${file.name}</strong>`;
+            
+            readFileToPayload(file, docKey, rotuloDrive || docKey);
+
+            const cand = candidatesDB.find(c => c.id === 1);
+            if (cand) {
+                if (docKey === 'comprovanteItau') cand.banco.comprovante = file.name;
+                if (docKey === 'laudoPcD') cand.ficha.laudoPcD = file.name;
+                if (docKey === 'oficioPensao') cand.ficha.oficioPensao = file.name;
+            }
+            showToast(`Arquivo "${file.name}" anexado!`, 'success');
+            syncCandidateToDB();
+        }
+
+        // ==================== MÁSCARAS E BUSCA DE CEP ====================
+        function maskCPF(input) {
+            let v = input.value.replace(/\D/g, '');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            input.value = v;
+            syncCandidateToDB();
+        }
+
+        function maskPhone(input) {
+            let v = input.value.replace(/\D/g, '');
+            v = v.replace(/^(\d{2})(\d)/g, '($1) $2');
+            v = v.replace(/(\d)(\d{4})$/, '$1-$2');
+            input.value = v;
+            syncCandidateToDB();
+        }
+
+        function maskCEP(input) {
+            let v = input.value.replace(/\D/g, '');
+            v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+            input.value = v;
+            syncCandidateToDB();
+        }
+
+        function searchCEP() {
+            const cep = document.getElementById('f-cep').value.replace(/\D/g, '');
+            if (cep.length < 8) {
+                showToast('Informe um CEP válido com 8 dígitos.', 'error');
+                return;
+            }
+            if (cep === '04131000') {
+                document.getElementById('f-endereco').value = 'Rua Assungui, 432 - Vila Gumercindo, São Paulo/SP';
+            } else {
+                document.getElementById('f-endereco').value = 'Rua das Indústrias Analíticas, 250 - Piraporinha, Diadema/SP';
+            }
+            syncCandidateToDB();
+            showToast('Endereço atualizado pelo CEP!', 'info');
+        }
+
+        // ==================== RENDERIZAÇÃO DO CHECKLIST DE DOCUMENTOS (ETAPA 3) ====================
+        function renderCandidateDocuments() {
+            const cand = candidatesDB.find(c => c.id === 1);
+            const docs = cand.docs;
+            const civil = document.getElementById('f-estadocivil') ? document.getElementById('f-estadocivil').value : 'Solteiro (a)';
+
+            const gObrig = document.getElementById('docs-grid-obrigatorios');
+            const gCond = document.getElementById('docs-grid-condicionais');
+            const gDep = document.getElementById('docs-grid-dependentes');
+
+            gObrig.innerHTML = '';
+            gCond.innerHTML = '';
+            gDep.innerHTML = '';
+
+            let obrigUploaded = 0;
+
+            docs.forEach((doc, idx) => {
+                const isUploaded = doc.status === 'uploaded';
+                if (doc.group === 'obrigatorios' && isUploaded) obrigUploaded++;
+
+                let highlightTag = '';
+                if (doc.id === 'cond-nascimento' && civil === 'Solteiro (a)') {
+                    highlightTag = '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-na-navy text-white">Recomendado (Solteiro)</span>';
+                } else if (doc.id === 'cond-casamento' && civil === 'Casado (a)') {
+                    highlightTag = '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-na-navy text-white">Recomendado (Casado)</span>';
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition flex flex-col justify-between gap-3 ${
+                    isUploaded ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200 hover:border-na-navy/40'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-bold text-slate-800 leading-snug">${doc.name}</p>
+                            ${highlightTag}
+                        </div>
+                        ${isUploaded
+                            ? `<p class="text-[11px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1">
+                                 <i class="fa-solid fa-circle-check"></i> ${doc.fileName}
+                               </p>`
+                            : `<p class="text-[11px] text-slate-400 mt-1.5">Nenhum arquivo anexado</p>`
+                        }
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                            isUploaded ? 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50' : 'bg-na-navy text-white hover:bg-na-navyHover'
+                        }">
+                            <i class="fa-solid ${isUploaded ? 'fa-rotate' : 'fa-upload'}"></i>
+                            <span>${isUploaded ? 'Substituir' : 'Anexar arquivo'}</span>
+                            <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocItem(event, ${idx})">
+                        </label>
+                        ${isUploaded
+                            ? `<button type="button" onclick="removeDocItem(${idx})" class="text-[11px] font-semibold text-na-red hover:underline">Remover</button>`
+                            : `<span class="text-[11px] text-slate-400">PDF/JPG</span>`
+                        }
+                    </div>
+                `;
+
+                if (doc.group === 'obrigatorios') gObrig.appendChild(card);
+                else if (doc.group === 'condicionais') gCond.appendChild(card);
+                else gDep.appendChild(card);
+            });
+
+            document.getElementById('docs-progress-counter').textContent = `${obrigUploaded} de 12 obrigatórios`;
+        }
+
+        function uploadDocItem(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const cand = candidatesDB.find(c => c.id === 1);
+            const docObj = cand.docs[index];
+            docObj.status = 'uploaded';
+            docObj.fileName = file.name;
+            docObj.hrStatus = 'Aguardando Validação';
+
+            readFileToPayload(file, docObj.id, docObj.name);
+
+            renderCandidateDocuments();
+            showToast(`"${file.name}" anexado com sucesso!`, 'success');
+        }
+
+        function removeDocItem(index) {
+            const cand = candidatesDB.find(c => c.id === 1);
+            const docObj = cand.docs[index];
+            docObj.status = 'pending';
+            docObj.fileName = '';
+            docObj.hrStatus = 'Não enviado';
+            delete uploadedFilesPayload[docObj.id];
+
+            renderCandidateDocuments();
+            showToast('Arquivo removido.', 'info');
+        }
+
+        // ==================== ETAPA 4: BANCO ITAÚ E DOWNLOAD DIRETO DO PDF OFICIAL ====================
+        function toggleItauOption(opt) {
+            document.getElementById('itau-panel-possui').classList.toggle('hidden', opt !== 'possui');
+            document.getElementById('itau-panel-nao-possui').classList.toggle('hidden', opt !== 'nao_possui');
+            syncCandidateToDB();
+        }
+
+        function downloadOfficialItauPDF() {
+            if (!CARTA_ITAU_DRIVE_URL || !CARTA_ITAU_DRIVE_URL.startsWith('http')) {
+                showToast('O link do PDF da Carta Itaú ainda não foi configurado no código (variável CARTA_ITAU_DRIVE_URL).', 'error');
+                return;
+            }
+            // Converte automaticamente link de visualização do Google Drive em link direto de download
+            let downloadUrl = CARTA_ITAU_DRIVE_URL.trim();
+            const driveMatch = downloadUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                downloadUrl = `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+            }
+            window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+            showToast('Baixando Carta Oficial assinada da Nova Analítica...', 'success');
+        }
+
+        // ==================== ETAPA 2: BENEFÍCIOS DINÂMICOS POR PERFIL ====================
+        function onProfileChange() {
+            const perfil = document.querySelector('input[name="perfil_atuacao"]:checked').value;
+            const healthDesc = document.getElementById('health-price-desc');
+            const seguroCard = document.getElementById('seguro-vida-card');
+
+            if (perfil === 'Estagiário') {
+                healthDesc.innerHTML = 'Estagiário: Porto Saúde com Odontológico Bronze 10 - Plano P320 (<strong>Coparticipação de 30% por evento</strong>).';
+                seguroCard.classList.add('opacity-50', 'pointer-events-none');
+            } else if (perfil === 'Aprendiz') {
+                healthDesc.innerHTML = 'Aprendiz: Porto Saúde com Odontológico Bronze 10 - Plano P320 (<strong>R$ 79,69 + Coparticipação de 30% por evento</strong>).';
+                seguroCard.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                healthDesc.innerHTML = 'Colaborador: Porto Saúde com Odontológico Bronze 10 - Plano P320 (<strong>R$ 79,69 + Coparticipação de 30% por evento</strong>).';
+                seguroCard.classList.remove('opacity-50', 'pointer-events-none');
+            }
+
+            updateBenefitState();
+        }
+
+        function updateBenefitState() {
+            const med = document.querySelector('input[name="plano_medico"]:checked').value;
+            const dentalBox = document.getElementById('dental-section-box');
+
+            if (med === 'Porto Saúde P320') {
+                dentalBox.classList.remove('opacity-45', 'pointer-events-none');
+            } else {
+                dentalBox.classList.add('opacity-45', 'pointer-events-none');
+            }
+            syncCandidateToDB();
+        }
+
+        // ==================== ETAPA 4: REVISÃO E CONCLUSÃO (COM ENVIO REAL GOOGLE) ====================
+        function populateFinalReview() {
+            syncCandidateToDB();
+            const cand = candidatesDB.find(c => c.id === 1);
+            const uploadedCount = cand.docs.filter(d => d.status === 'uploaded').length;
+            const veiculoResumo = cand.ficha.veiculo === 'Sim'
+                ? `Sim (${cand.ficha.veiculoPlaca || '-'} • ${cand.ficha.veiculoModelo || '-'} • ${cand.ficha.veiculoCor || '-'})`
+                : 'Não';
+
+            document.getElementById('final-review-summary').innerHTML = `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase text-na-red">Dados Pessoais & Portaria</p>
+                    <p><strong>Nome:</strong> ${cand.name}</p>
+                    <p><strong>CPF:</strong> ${cand.ficha.cpf || '-'} • <strong>RG:</strong> ${cand.ficha.rg || '-'}</p>
+                    <p><strong>PcD / Tipo:</strong> ${cand.ficha.pcd} (${cand.ficha.pcdTipo})</p>
+                    <p><strong>Veículo (Portaria):</strong> ${veiculoResumo}</p>
+                    <p><strong>Calçado:</strong> Nº ${cand.ficha.calcado}</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase text-na-red">Benefícios, Documentos & Itaú</p>
+                    <p><strong>Perfil:</strong> ${cand.perfil}</p>
+                    <p><strong>Convênio Médico:</strong> ${cand.beneficios.planoMedico}</p>
+                    <p><strong>Plano Odontológico:</strong> ${cand.beneficios.planoOdonto}</p>
+                    <p><strong>Documentos Anexados:</strong> ${uploadedCount} arquivos no dossiê</p>
+                    <p><strong>Banco Itaú:</strong> ${cand.banco.possuiItau === 'Sim, possuo conta no Banco Itaú' ? `Ag. ${cand.banco.agencia || '-'} / CC ${cand.banco.conta || '-'}` : 'Abertura via Carta Oficial'}</p>
+                </div>
+            `;
+        }
+
+        async function submitCandidateOnboarding() {
+            if (!validateStep(1)) {
+                currentStep = 1;
+                updateWizardUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            if (document.getElementById('itau-panel-possui') && !document.getElementById('itau-panel-possui').classList.contains('hidden')) {
+                const ag = document.getElementById('f-itau-ag').value.trim();
+                const cc = document.getElementById('f-itau-cc').value.trim();
+                if (!ag || !cc) {
+                    showToast('Informe a Agência e a Conta do Banco Itaú.', 'error');
+                    return;
+                }
+            }
+            if (!document.getElementById('final-terms-check').checked) {
+                showToast('Marque a declaração de veracidade antes de concluir.', 'error');
+                return;
+            }
+
+            syncCandidateToDB();
+            const cand = candidatesDB.find(c => c.id === 1);
+            const protocol = `#NA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const btnFinish = document.getElementById('btn-finish-onboarding');
+            const btnText = document.getElementById('btn-finish-text');
+            btnFinish.disabled = true;
+            btnText.textContent = 'Enviando dados e documentos...';
+
+            // Envia para o Google Sheets + Google Drive caso a URL esteja configurada
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('http')) {
+                try {
+                    const payload = {
+                        protocolo: protocol,
+                        perfil: cand.perfil,
+                        ficha: cand.ficha,
+                        banco: cand.banco,
+                        beneficios: cand.beneficios,
+                        arquivos: Object.values(uploadedFilesPayload)
+                    };
+
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error('Erro ao enviar para o Google Drive/Planilha:', err);
+                }
+            }
+
+            cand.status = 'Aguardando Revisão';
+            cand.progress = 100;
+
+            btnFinish.disabled = false;
+            btnText.textContent = 'Concluir e Enviar Admissão para o RH';
+
+            document.getElementById('submission-protocol').textContent = protocol;
+            document.getElementById('submission-success-banner').classList.remove('hidden');
+            document.getElementById('candidate-status-pill').innerHTML = '<i class="fa-solid fa-circle-check"></i> Status: Enviado ao RH (Aguardando Revisão)';
+
+            showToast('Admissão enviada ao RH da Nova Analítica!', 'success');
+            renderHRTable();
+            updateHRKPIs();
+        }
+
+        // ==================== PAINEL GERENCIAL RH / DP ====================
+        function updateHRKPIs() {
+            document.getElementById('kpi-total').textContent = candidatesDB.length;
+            document.getElementById('kpi-review').textContent = candidatesDB.filter(c => c.status === 'Aguardando Revisão').length;
+            document.getElementById('kpi-pending').textContent = candidatesDB.filter(c => c.status === 'Documentação Pendente').length;
+            document.getElementById('kpi-completed').textContent = candidatesDB.filter(c => c.status === 'Concluído').length;
+            document.getElementById('hr-badge-count').textContent = candidatesDB.length;
+        }
+
+        function filterCandidates(status) {
+            currentHRFilter = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === status) {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-na-navy text-white transition';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                }
+            });
+            renderHRTable();
+        }
+
+        function renderHRTable() {
+            const tbody = document.getElementById('hr-candidates-tbody');
+            const query = document.getElementById('hr-search-input').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const list = candidatesDB.filter(c => {
+                const matchStatus = currentHRFilter === 'all' || c.status === currentHRFilter;
+                const matchQuery = c.name.toLowerCase().includes(query) || c.role.toLowerCase().includes(query) || c.perfil.toLowerCase().includes(query);
+                return matchStatus && matchQuery;
+            });
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Nenhum colaborador encontrado.</td></tr>';
+                return;
+            }
+
+            list.forEach(cand => {
+                let badgeClass = 'bg-amber-100 text-amber-800';
+                if (cand.status === 'Aguardando Revisão') badgeClass = 'bg-blue-100 text-blue-800';
+                if (cand.status === 'Concluído') badgeClass = 'bg-emerald-100 text-emerald-800';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-4 px-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-na-navy text-white font-bold flex items-center justify-center text-xs shrink-0">
+                                ${cand.name.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                            </div>
+                            <div>
+                                <p class="font-bold text-na-navy text-sm">${cand.name}</p>
+                                <p class="text-xs text-slate-500">${cand.role}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 text-xs font-semibold text-slate-600">${cand.perfil}</td>
+                    <td class="py-4 px-4">
+                        <div class="w-28">
+                            <span class="text-[11px] font-bold text-slate-600">${cand.progress}%</span>
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 mt-1">
+                                <div class="${cand.progress === 100 ? 'bg-emerald-600' : 'bg-na-red'} h-1.5 rounded-full" style="width: ${cand.progress}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${cand.status}</span>
+                    </td>
+                    <td class="py-4 px-6 text-right">
+                        <button onclick="openDossierModal(${cand.id})" class="px-3.5 py-1.5 rounded-lg bg-na-navy hover:bg-na-navyHover text-white text-xs font-bold shadow-sm transition">
+                            <i class="fa-regular fa-folder-open mr-1"></i> Abrir Dossiê
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ==================== MODAL DOSSIÊ DO CANDIDATO (RH) ====================
+        function openDossierModal(id) {
+            activeDossierCandidateId = id;
+            const cand = candidatesDB.find(c => c.id === id);
+            if (!cand) return;
+
+            document.getElementById('dossier-name').textContent = cand.name;
+            document.getElementById('dossier-subtitle').textContent = `${cand.role} • ${cand.perfil}`;
+
+            const veiculoInfo = cand.ficha.veiculo === 'Sim'
+                ? `Sim — Placa: ${cand.ficha.veiculoPlaca || '-'} | Modelo: ${cand.ficha.veiculoModelo || '-'} | Cor: ${cand.ficha.veiculoCor || '-'}`
+                : 'Não';
+
+            document.getElementById('dossier-panel-ficha').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div><span class="text-slate-500 block">Consentimento LGPD</span><strong class="text-emerald-700">${cand.ficha.lgpd}</strong></div>
+                    <div><span class="text-slate-500 block">CPF / RG</span><strong>${cand.ficha.cpf || '-'} / ${cand.ficha.rg || '-'}</strong></div>
+                    <div><span class="text-slate-500 block">PIS / CTPS</span><strong>${cand.ficha.pis || '-'} • ${cand.ficha.ctps || '-'}</strong></div>
+                    <div><span class="text-slate-500 block">Nascimento / Estado Civil</span><strong>${cand.ficha.nascimento || '-'} • ${cand.ficha.estadoCivil}</strong></div>
+                    <div><span class="text-slate-500 block">Telefone / E-mail</span><strong>${cand.ficha.celular || '-'} • ${cand.ficha.email || '-'}</strong></div>
+                    <div><span class="text-slate-500 block">Nº Calçado (Visitas Técnicas)</span><strong class="text-na-red">Tamanho ${cand.ficha.calcado}</strong></div>
+                    <div class="sm:col-span-3"><span class="text-slate-500 block">Endereço Completo</span><strong>${cand.ficha.endereco || '-'} (CEP: ${cand.ficha.cep || '-'})</strong></div>
+                    <div class="sm:col-span-3"><span class="text-slate-500 block">Veículo Próprio (Portaria)</span><strong>${veiculoInfo}</strong></div>
+                    <div class="sm:col-span-2"><span class="text-slate-500 block">PcD / Tipo / Laudo CID</span><strong>PcD: ${cand.ficha.pcd} (${cand.ficha.pcdTipo || 'Não possuo'}) ${cand.ficha.laudoPcD ? `• Anexo: ${cand.ficha.laudoPcD}` : ''}</strong></div>
+                    <div><span class="text-slate-500 block">Acessibilidade</span><strong>${cand.ficha.acessibilidade} ${cand.ficha.acessDetalhe ? `(${cand.ficha.acessDetalhe})` : ''}</strong></div>
+                    <div class="sm:col-span-2"><span class="text-slate-500 block">Dependentes IR</span><strong>${cand.ficha.depIR} ${cand.ficha.depIRNomes ? `— ${cand.ficha.depIRNomes}` : ''}</strong></div>
+                    <div><span class="text-slate-500 block">Pensão Alimentícia</span><strong>${cand.ficha.pensao} ${cand.ficha.pensaoNomes ? `(${cand.ficha.pensaoNomes})` : ''} ${cand.ficha.oficioPensao ? `• Ofício: ${cand.ficha.oficioPensao}` : ''}</strong></div>
+                </div>
+                <div class="bg-orange-50/60 border border-orange-200 p-4 rounded-xl text-xs">
+                    <p class="font-bold text-orange-900 mb-1"><i class="fa-solid fa-building-columns mr-1"></i> Dados Bancários (Padrão Itaú)</p>
+                    <p><strong>Situação:</strong> ${cand.banco.possuiItau} • <strong>Agência:</strong> ${cand.banco.agencia || '-'} • <strong>Conta:</strong> ${cand.banco.conta || '-'} (${cand.banco.tipo})</p>
+                    <p class="mt-1"><strong>Comprovante:</strong> ${cand.banco.comprovante}</p>
+                </div>
+            `;
+
+            renderDossierDocs(cand);
+
+            document.getElementById('dossier-panel-beneficios').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                        <p class="font-bold text-na-navy text-sm">Saúde & Odontologia</p>
+                        <p><strong>Convênio Médico:</strong> ${cand.beneficios.planoMedico}</p>
+                        <p><strong>Dependentes Saúde:</strong> ${cand.beneficios.depSaude}</p>
+                        <p><strong>Plano Odontológico:</strong> ${cand.beneficios.planoOdonto}</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                        <p class="font-bold text-na-navy text-sm">Seguro & Transporte</p>
+                        <p><strong>Seguro de Vida (R$ 13,64):</strong> ${cand.beneficios.seguroVida}</p>
+                        <p><strong>Vale-Transporte (6%):</strong> ${cand.beneficios.valeTransporte}</p>
+                    </div>
+                </div>
+            `;
+
+            switchDossierTab('ficha');
+            document.getElementById('modal-dossier').classList.remove('hidden');
+        }
+
+        function renderDossierDocs(cand) {
+            const panel = document.getElementById('dossier-panel-docs');
+            panel.innerHTML = '';
+
+            cand.docs.forEach((doc, idx) => {
+                const isUp = doc.status === 'uploaded';
+                let badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500">Não enviado</span>';
+                if (doc.hrStatus === 'Aprovado') badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Aprovado</span>';
+                else if (doc.hrStatus === 'Correção Solicitada') badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">Correção Solicitada</span>';
+                else if (isUp) badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">Aguardando Validação</span>';
+
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+                row.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-slate-800">${doc.name}</span>
+                            ${badge}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${isUp ? `Arquivo: ${doc.fileName}` : 'Pendente de envio pelo colaborador'}</p>
+                        ${doc.obs ? `<p class="text-[11px] text-na-red font-semibold mt-0.5">Obs. RH: ${doc.obs}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${isUp ? `
+                            <button onclick="setDocStatusRH(${idx}, 'Aprovado')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Aprovar</button>
+                            <button onclick="promptDocCorrection(${idx})" class="px-2.5 py-1 rounded-lg bg-na-red hover:bg-na-redDark text-white font-bold">Solicitar Correção</button>
+                        ` : '<span class="text-slate-400 italic">Sem anexo</span>'}
+                    </div>
+                `;
+                panel.appendChild(row);
+            });
+        }
+
+        function setDocStatusRH(docIdx, status, obs = '') {
+            const cand = candidatesDB.find(c => c.id === activeDossierCandidateId);
+            if (!cand) return;
+            cand.docs[docIdx].hrStatus = status;
+            cand.docs[docIdx].obs = obs;
+            if (status === 'Correção Solicitada') {
+                cand.status = 'Documentação Pendente';
+                showToast('Solicitação de correção registrada!', 'info');
+            } else {
+                showToast('Documento aprovado!', 'success');
+            }
+            renderDossierDocs(cand);
+            renderHRTable();
+            updateHRKPIs();
+        }
+
+        function promptDocCorrection(docIdx) {
+            const obs = 'Documento ilegível ou incompleto. Favor anexar novamente.';
+            setDocStatusRH(docIdx, 'Correção Solicitada', obs);
+        }
+
+        function approveCandidateAdmission() {
+            const cand = candidatesDB.find(c => c.id === activeDossierCandidateId);
+            if (!cand) return;
+            cand.status = 'Concluído';
+            cand.progress = 100;
+            cand.docs.forEach(d => { if (d.status === 'uploaded') d.hrStatus = 'Aprovado'; });
+            closeDossierModal();
+            renderHRTable();
+            updateHRKPIs();
+            showToast(`Admissão de ${cand.name} aprovada com sucesso!`, 'success');
+        }
+
+        function switchDossierTab(tab) {
+            ['ficha', 'docs', 'beneficios'].forEach(t => {
+                document.getElementById(`dossier-panel-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.className = 'dossier-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-na-navy border-t border-x border-slate-200';
+                } else {
+                    btn.className = 'dossier-tab-btn px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-na-navy';
+                }
+            });
+        }
+
+        function closeDossierModal() {
+            document.getElementById('modal-dossier').classList.add('hidden');
+        }
+
+        // ==================== MODAL NOVO CONVITE (RH) ====================
+        function openInviteModal() {
+            document.getElementById('invite-link-result').classList.add('hidden');
+            document.getElementById('inv-nome').value = '';
+            document.getElementById('inv-email').value = '';
+            document.getElementById('inv-cargo').value = '';
+            document.getElementById('modal-invite').classList.remove('hidden');
+        }
+
+        function closeInviteModal() {
+            document.getElementById('modal-invite').classList.add('hidden');
+        }
+
+        function createNewCandidateInvite() {
+            const nome = document.getElementById('inv-nome').value.trim();
+            const email = document.getElementById('inv-email').value.trim();
+            const cargo = document.getElementById('inv-cargo').value.trim();
+            const perfil = document.getElementById('inv-perfil').value;
+
+            if (!nome || !email || !cargo) {
+                showToast('Preencha nome, e-mail e cargo do candidato.', 'error');
+                return;
+            }
+
+            const newId = candidatesDB.length + 1;
+            const slug = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+            const url = `https://admissao.analiticaweb.com.br/convite/${slug}-${100 + newId}`;
+
+            candidatesDB.unshift({
+                id: newId,
+                name: nome,
+                role: cargo,
+                perfil: perfil,
+                status: 'Documentação Pendente',
+                progress: 15,
+                ficha: {
+                    lgpd: 'Aguardando aceite', celular: 'Não informado', email: email, emailResp: '',
+                    nascimento: '-', cep: '-', endereco: 'Aguardando preenchimento', rg: '-', cpf: 'Aguardando',
+                    pis: '-', ctps: '-', estadoCivil: '-', raca: '-', pcd: 'Não', pcdTipo: 'Não possuo', laudoPcD: '',
+                    acessibilidade: 'Não', acessDetalhe: '', calcado: '-', veiculo: 'Não', veiculoPlaca: '',
+                    veiculoModelo: '', veiculoCor: '', depIR: 'Não', depIRNomes: '', pensao: 'Não', pensaoNomes: '',
+                    oficioPensao: '', genero: '-', orientacao: '-'
+                },
+                banco: { possuiItau: 'Aguardando definição', agencia: '-', conta: '-', tipo: '-', comprovante: 'Pendente' },
+                beneficios: { planoMedico: 'Aguardando escolha', depSaude: 'Não', planoOdonto: '-', seguroVida: '-', valeTransporte: '-' },
+                docs: JSON.parse(JSON.stringify(initialDocsTemplate))
+            });
+
+            document.getElementById('invite-url-input').value = url;
+            document.getElementById('invite-link-result').classList.remove('hidden');
+            renderHRTable();
+            updateHRKPIs();
+            showToast(`Convite gerado para ${nome}!`, 'success');
+        }
+
+        function copyInviteLink() {
+            const inp = document.getElementById('invite-url-input');
+            inp.select();
+            document.execCommand('copy');
+            showToast('Link copiado para a área de transferência!', 'success');
+        }
+
+        // ==================== NOTIFICAÇÕES TOAST ====================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            let bg = 'bg-na-navy border-slate-700';
+            let icon = 'fa-circle-info text-sky-300';
+
+            if (type === 'success') {
+                bg = 'bg-emerald-900 border-emerald-700';
+                icon = 'fa-circle-check text-emerald-300';
+            } else if (type === 'error') {
+                bg = 'bg-na-redDark border-red-800';
+                icon = 'fa-circle-exclamation text-white';
+            }
+
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-white text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${bg}`;
+            el.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span class="flex-1">${msg}</span>`;
+            container.appendChild(el);
+
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        // ==================== INICIALIZAÇÃO DA PÁGINA ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCandidateDocuments();
+            renderHRTable();
+            updateHRKPIs();
+            updateWizardUI();
+        });
+// =========================================================================
+// SALVAMENTO AUTOMÁTICO E LIMPEZA APÓS ENVIO (LOCALSTORAGE)
+// =========================================================================
+const STORAGE_KEY_RASCUNHO = "nova_analitica_admissao_rascunho_v1";
+
+function salvarRascunhoLocal() {
+  // Não salva se a tela final de sucesso já estiver visível
+  if (document.body.innerText.includes("Admissão Enviada com Sucesso")) return;
+
+  const dados = {};
+  document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
+    if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+    const chave = el.id || el.name || `campo_${idx}`;
+    if (el.type === "checkbox" || el.type === "radio") {
+      dados[`${chave}_${el.value}`] = el.checked;
+    } else {
+      dados[chave] = el.value;
+    }
+  });
+  localStorage.setItem(STORAGE_KEY_RASCUNHO, JSON.stringify(dados));
+}
+
+function restaurarRascunhoLocal() {
+  const salvo = localStorage.getItem(STORAGE_KEY_RASCUNHO);
+  if (!salvo) return;
+  try {
+    const dados = JSON.parse(salvo);
+    document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
+      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+      const chave = el.id || el.name || `campo_${idx}`;
+      if (el.type === "checkbox" || el.type === "radio") {
+        const estado = dados[`${chave}_${el.value}`];
+        if (typeof estado === "boolean" && el.checked !== estado) {
+          el.checked = estado;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      } else if (dados[chave] !== undefined && dados[chave] !== "") {
+        el.value = dados[chave];
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  } catch (e) {
+    console.warn("Erro ao restaurar rascunho:", e);
+  }
+}
+
+// Limpa o rascunho automaticamente assim que o protocolo de sucesso aparecer na tela
+const observadorSucesso = new MutationObserver(() => {
+  if (document.body.innerText.includes("Admissão Enviada com Sucesso")) {
+    localStorage.removeItem(STORAGE_KEY_RASCUNHO);
+  }
+});
+
+document.addEventListener("input", salvarRascunhoLocal);
+document.addEventListener("change", salvarRascunhoLocal);
+window.addEventListener("DOMContentLoaded", () => {
+  restaurarRascunhoLocal();
+  observadorSucesso.observe(document.body, { childList: true, subtree: true, attributes: true });
+});
+    </script>
+</body>
+</html>
