@@ -2460,64 +2460,129 @@
             updateWizardUI();
         });
 // =========================================================================
-// SALVAMENTO AUTOMÁTICO E LIMPEZA APÓS ENVIO (LOCALSTORAGE)
+// SALVAMENTO AUTOMÁTICO POR ETAPA E RESTAURAÇÃO DE POSIÇÃO (LOCALSTORAGE)
 // =========================================================================
-const STORAGE_KEY_RASCUNHO = "nova_analitica_admissao_rascunho_v1";
+const STORAGE_KEY_ETAPAS = "nova_analitica_admissao_etapas_v2";
 
-function salvarRascunhoLocal() {
-  // Não salva se a tela final de sucesso já estiver visível
-  if (document.body.innerText.includes("Admissão Enviada com Sucesso")) return;
-
-  const dados = {};
-  document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
-    if (el.type === "file" || el.type === "submit" || el.type === "button") return;
-    const chave = el.id || el.name || `campo_${idx}`;
-    if (el.type === "checkbox" || el.type === "radio") {
-      dados[`${chave}_${el.value}`] = el.checked;
-    } else {
-      dados[chave] = el.value;
+function detectarEtapaVisivel() {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`step-${i}`) || document.getElementById(`etapa-${i}`) || document.querySelector(`[data-step="${i}"]`);
+    if (el && !el.classList.contains("hidden") && el.offsetParent !== null) {
+      return i;
     }
-  });
-  localStorage.setItem(STORAGE_KEY_RASCUNHO, JSON.stringify(dados));
+  }
+  return 1;
 }
 
-function restaurarRascunhoLocal() {
-  const salvo = localStorage.getItem(STORAGE_KEY_RASCUNHO);
+function irParaEtapaSalva(etapaNumero) {
+  if (!etapaNumero || etapaNumero <= 1) return;
+  // Tenta chamar a função nativa de navegação do portal, se existir
+  if (typeof goToStep === "function") {
+    goToStep(etapaNumero);
+    return;
+  }
+  if (typeof showStep === "function") {
+    showStep(etapaNumero);
+    return;
+  }
+  // Caso contrário, simula o clique sequencial nos botões de avançar
+  for (let i = 1; i < etapaNumero; i++) {
+    const btnAvancar = document.querySelector(`#step-${i} button[type="button"], #etapa-${i} button[type="button"]`);
+    if (btnAvancar) btnAvancar.click();
+  }
+}
+
+function salvarProgressoPorEtapa() {
+  if (document.body.innerText.includes("Admissão Enviada com Sucesso")) return;
+
+  const estado = {
+    etapaAtual: detectarEtapaVisivel(),
+    campos: {},
+    arquivosNomes: {}
+  };
+
+  document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
+    const chave = el.id || el.name || `campo_${idx}`;
+    if (el.type === "submit" || el.type === "button") return;
+
+    if (el.type === "file") {
+      if (el.files && el.files.length > 0) {
+        estado.arquivosNomes[chave] = Array.from(el.files).map(f => f.name).join(", ");
+      }
+    } else if (el.type === "checkbox" || el.type === "radio") {
+      estado.campos[`${chave}_${el.value}`] = el.checked;
+    } else {
+      estado.campos[chave] = el.value;
+    }
+  });
+
+  localStorage.setItem(STORAGE_KEY_ETAPAS, JSON.stringify(estado));
+}
+
+function restaurarProgressoPorEtapa() {
+  const salvo = localStorage.getItem(STORAGE_KEY_ETAPAS);
   if (!salvo) return;
+
   try {
-    const dados = JSON.parse(salvo);
+    const estado = JSON.parse(salvo);
+    if (!estado || !estado.campos) return;
+
+    // 1. Restaura todos os campos preenchidos nas 4 etapas
     document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
-      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
       const chave = el.id || el.name || `campo_${idx}`;
+      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+
       if (el.type === "checkbox" || el.type === "radio") {
-        const estado = dados[`${chave}_${el.value}`];
-        if (typeof estado === "boolean" && el.checked !== estado) {
-          el.checked = estado;
+        const marcado = estado.campos[`${chave}_${el.value}`];
+        if (typeof marcado === "boolean" && el.checked !== marcado) {
+          el.checked = marcado;
           el.dispatchEvent(new Event("change", { bubbles: true }));
         }
-      } else if (dados[chave] !== undefined && dados[chave] !== "") {
-        el.value = dados[chave];
+      } else if (estado.campos[chave] !== undefined && estado.campos[chave] !== "") {
+        el.value = estado.campos[chave];
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
       }
     });
+
+    // 2. Avança automaticamente para a etapa onde o candidato havia parado
+    if (estado.etapaAtual && estado.etapaAtual > 1) {
+      setTimeout(() => irParaEtapaSalva(estado.etapaAtual), 250);
+    }
+
+    // 3. Exibe um aviso discreto no topo confirmando a recuperação
+    const aviso = document.createElement("div");
+    aviso.style.cssText = "background:#ECFDF5;border:1px solid #10B981;color:#065F46;padding:10px 14px;border-radius:8px;margin:12px auto;max-width:896px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;";
+    aviso.innerHTML = `
+      <span><strong>Progresso recuperado:</strong> Seus dados preenchidos anteriormente foram restaurados na Etapa ${estado.etapaAtual || 1}.</span>
+      <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY_ETAPAS}');location.reload();" style="background:none;border:1px solid #059669;color:#065F46;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap;">Limpar e recomeçar</button>
+    `;
+    const mainEl = document.querySelector("main") || document.body;
+    mainEl.insertBefore(aviso, mainEl.firstChild);
+
   } catch (e) {
-    console.warn("Erro ao restaurar rascunho:", e);
+    console.warn("Erro ao restaurar etapas:", e);
   }
 }
 
-// Limpa o rascunho automaticamente assim que o protocolo de sucesso aparecer na tela
-const observadorSucesso = new MutationObserver(() => {
+// Limpa tudo assim que a conclusão final for confirmada
+const observadorConclusao = new MutationObserver(() => {
   if (document.body.innerText.includes("Admissão Enviada com Sucesso")) {
-    localStorage.removeItem(STORAGE_KEY_RASCUNHO);
+    localStorage.removeItem(STORAGE_KEY_ETAPAS);
   }
 });
 
-document.addEventListener("input", salvarRascunhoLocal);
-document.addEventListener("change", salvarRascunhoLocal);
+document.addEventListener("input", salvarProgressoPorEtapa);
+document.addEventListener("change", salvarProgressoPorEtapa);
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button")) {
+    setTimeout(salvarProgressoPorEtapa, 150);
+  }
+});
+
 window.addEventListener("DOMContentLoaded", () => {
-  restaurarRascunhoLocal();
-  observadorSucesso.observe(document.body, { childList: true, subtree: true, attributes: true });
+  restaurarProgressoPorEtapa();
+  observadorConclusao.observe(document.body, { childList: true, subtree: true, attributes: true });
 });
     </script>
 </body>
