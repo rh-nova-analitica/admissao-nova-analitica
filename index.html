@@ -2460,9 +2460,21 @@
             updateWizardUI();
         });
 // =========================================================================
-// SALVAMENTO AUTOMÁTICO POR ETAPA E RESTAURAÇÃO DE POSIÇÃO (LOCALSTORAGE)
+// SALVAMENTO AUTOMÁTICO POR ETAPA, CAMPOS CONDICIONAIS E ETIQUETAS DE ANEXOS
 // =========================================================================
-const STORAGE_KEY_ETAPAS = "nova_analitica_admissao_etapas_v2";
+const STORAGE_KEY_ETAPAS = "nova_analitica_admissao_etapas_v3";
+
+function obterIdentificadorCampo(el, idx) {
+  if (el.id) return "id:" + el.id;
+  if (el.name) return "name:" + el.name;
+  // Busca o texto do label mais próximo ou placeholder para identificação única
+  const container = el.closest("div");
+  const label = container ? container.querySelector("label") : null;
+  const textoLabel = label ? label.innerText.trim().slice(0, 40) : "";
+  const ph = el.getAttribute("placeholder") || "";
+  if (textoLabel || ph) return `lbl:${textoLabel}|ph:${ph}|type:${el.type}`;
+  return `idx:${idx}|type:${el.type}`;
+}
 
 function detectarEtapaVisivel() {
   for (let i = 1; i <= 4; i++) {
@@ -2476,7 +2488,6 @@ function detectarEtapaVisivel() {
 
 function irParaEtapaSalva(etapaNumero) {
   if (!etapaNumero || etapaNumero <= 1) return;
-  // Tenta chamar a função nativa de navegação do portal, se existir
   if (typeof goToStep === "function") {
     goToStep(etapaNumero);
     return;
@@ -2485,7 +2496,6 @@ function irParaEtapaSalva(etapaNumero) {
     showStep(etapaNumero);
     return;
   }
-  // Caso contrário, simula o clique sequencial nos botões de avançar
   for (let i = 1; i < etapaNumero; i++) {
     const btnAvancar = document.querySelector(`#step-${i} button[type="button"], #etapa-${i} button[type="button"]`);
     if (btnAvancar) btnAvancar.click();
@@ -2495,28 +2505,59 @@ function irParaEtapaSalva(etapaNumero) {
 function salvarProgressoPorEtapa() {
   if (document.body.innerText.includes("Admissão Enviada com Sucesso")) return;
 
+  const salvoAnterior = JSON.parse(localStorage.getItem(STORAGE_KEY_ETAPAS) || "{}");
   const estado = {
     etapaAtual: detectarEtapaVisivel(),
     campos: {},
-    arquivosNomes: {}
+    arquivosNomes: salvoAnterior.arquivosNomes || {}
   };
 
   document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
-    const chave = el.id || el.name || `campo_${idx}`;
     if (el.type === "submit" || el.type === "button") return;
+    const chave = obterIdentificadorCampo(el, idx);
 
     if (el.type === "file") {
       if (el.files && el.files.length > 0) {
         estado.arquivosNomes[chave] = Array.from(el.files).map(f => f.name).join(", ");
       }
     } else if (el.type === "checkbox" || el.type === "radio") {
-      estado.campos[`${chave}_${el.value}`] = el.checked;
-    } else {
+      estado.campos[`${chave}::${el.value}`] = el.checked;
+    } else if (el.value !== "") {
       estado.campos[chave] = el.value;
     }
   });
 
   localStorage.setItem(STORAGE_KEY_ETAPAS, JSON.stringify(estado));
+}
+
+function aplicarValoresNosCampos(estado) {
+  document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
+    if (el.type === "submit" || el.type === "button") return;
+    const chave = obterIdentificadorCampo(el, idx);
+
+    if (el.type === "file") {
+      const nomeSalvo = estado.arquivosNomes && estado.arquivosNomes[chave];
+      if (nomeSalvo && !el.parentElement.querySelector(".etiqueta-arquivo-salvo")) {
+        const tag = document.createElement("div");
+        tag.className = "etiqueta-arquivo-salvo";
+        tag.style.cssText = "margin-top:6px;display:inline-block;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:500;";
+        tag.innerHTML = `📎 <strong>Anexado anteriormente:</strong> ${nomeSalvo} <em>(selecione o arquivo novamente para confirmar)</em>`;
+        el.insertAdjacentElement("afterend", tag);
+      }
+    } else if (el.type === "checkbox" || el.type === "radio") {
+      const marcado = estado.campos[`${chave}::${el.value}`];
+      if (typeof marcado === "boolean" && el.checked !== marcado) {
+        el.checked = marcado;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    } else if (estado.campos[chave] !== undefined && estado.campos[chave] !== "") {
+      if (el.value !== estado.campos[chave]) {
+        el.value = estado.campos[chave];
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+  });
 }
 
 function restaurarProgressoPorEtapa() {
@@ -2527,45 +2568,34 @@ function restaurarProgressoPorEtapa() {
     const estado = JSON.parse(salvo);
     if (!estado || !estado.campos) return;
 
-    // 1. Restaura todos os campos preenchidos nas 4 etapas
-    document.querySelectorAll("input, select, textarea").forEach((el, idx) => {
-      const chave = el.id || el.name || `campo_${idx}`;
-      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+    // 1ª passada: preenche campos principais e abre blocos condicionais (Selects / Radios)
+    aplicarValoresNosCampos(estado);
 
-      if (el.type === "checkbox" || el.type === "radio") {
-        const marcado = estado.campos[`${chave}_${el.value}`];
-        if (typeof marcado === "boolean" && el.checked !== marcado) {
-          el.checked = marcado;
-          el.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      } else if (estado.campos[chave] !== undefined && estado.campos[chave] !== "") {
-        el.value = estado.campos[chave];
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-        el.dispatchEvent(new Event("change", { bubbles: true }));
+    // 2ª passada após 300ms: preenche campos que só apareceram após abrir os condicionais
+    setTimeout(() => {
+      aplicarValoresNosCampos(estado);
+      if (estado.etapaAtual && estado.etapaAtual > 1) {
+        irParaEtapaSalva(estado.etapaAtual);
       }
-    });
+    }, 300);
 
-    // 2. Avança automaticamente para a etapa onde o candidato havia parado
-    if (estado.etapaAtual && estado.etapaAtual > 1) {
-      setTimeout(() => irParaEtapaSalva(estado.etapaAtual), 250);
+    // Exibe a barra de confirmação no topo
+    if (!document.getElementById("aviso-progresso-recuperado")) {
+      const aviso = document.createElement("div");
+      aviso.id = "aviso-progresso-recuperado";
+      aviso.style.cssText = "background:#ECFDF5;border:1px solid #10B981;color:#065F46;padding:10px 14px;border-radius:8px;margin:12px auto;max-width:896px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;";
+      aviso.innerHTML = `
+        <span><strong>Progresso recuperado:</strong> Seus dados preenchidos anteriormente foram restaurados na Etapa ${estado.etapaAtual || 1}.</span>
+        <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY_ETAPAS}');location.reload();" style="background:none;border:1px solid #059669;color:#065F46;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap;">Limpar e recomeçar</button>
+      `;
+      const mainEl = document.querySelector("main") || document.body;
+      mainEl.insertBefore(aviso, mainEl.firstChild);
     }
-
-    // 3. Exibe um aviso discreto no topo confirmando a recuperação
-    const aviso = document.createElement("div");
-    aviso.style.cssText = "background:#ECFDF5;border:1px solid #10B981;color:#065F46;padding:10px 14px;border-radius:8px;margin:12px auto;max-width:896px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;";
-    aviso.innerHTML = `
-      <span><strong>Progresso recuperado:</strong> Seus dados preenchidos anteriormente foram restaurados na Etapa ${estado.etapaAtual || 1}.</span>
-      <button type="button" onclick="localStorage.removeItem('${STORAGE_KEY_ETAPAS}');location.reload();" style="background:none;border:1px solid #059669;color:#065F46;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap;">Limpar e recomeçar</button>
-    `;
-    const mainEl = document.querySelector("main") || document.body;
-    mainEl.insertBefore(aviso, mainEl.firstChild);
-
   } catch (e) {
     console.warn("Erro ao restaurar etapas:", e);
   }
 }
 
-// Limpa tudo assim que a conclusão final for confirmada
 const observadorConclusao = new MutationObserver(() => {
   if (document.body.innerText.includes("Admissão Enviada com Sucesso")) {
     localStorage.removeItem(STORAGE_KEY_ETAPAS);
@@ -2576,13 +2606,15 @@ document.addEventListener("input", salvarProgressoPorEtapa);
 document.addEventListener("change", salvarProgressoPorEtapa);
 document.addEventListener("click", (e) => {
   if (e.target.closest("button")) {
-    setTimeout(salvarProgressoPorEtapa, 150);
+    setTimeout(salvarProgressoPorEtapa, 200);
   }
 });
 
-window.addEventListener("DOMContentLoaded", () => {
-  restaurarProgressoPorEtapa();
-  observadorConclusao.observe(document.body, { childList: true, subtree: true, attributes: true });
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    restaurarProgressoPorEtapa();
+    observadorConclusao.observe(document.body, { childList: true, subtree: true, attributes: true });
+  }, 350);
 });
     </script>
 </body>
